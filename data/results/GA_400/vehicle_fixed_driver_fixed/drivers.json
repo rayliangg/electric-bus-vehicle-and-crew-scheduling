@@ -1,0 +1,3764 @@
+[
+ {
+  "driver": 1,
+  "pieces": [
+   {
+    "vehicle": 17,
+    "trips": [
+     13,
+     59
+    ],
+    "start": "06:08",
+    "end": "08:32",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 15,
+    "trips": [
+     127
+    ],
+    "start": "09:20",
+    "end": "10:30",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 15,
+    "trips": [
+     199,
+     236
+    ],
+    "start": "12:00",
+    "end": "14:48",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 15,
+    "trips": [
+     263
+    ],
+    "start": "14:52",
+    "end": "16:02",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 2,
+  "pieces": [
+   {
+    "vehicle": 22,
+    "trips": [
+     6
+    ],
+    "start": "05:50",
+    "end": "07:00",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 22,
+    "trips": [
+     77,
+     118,
+     161
+    ],
+    "start": "07:50",
+    "end": "11:38",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 3,
+  "pieces": [
+   {
+    "vehicle": 8,
+    "trips": [
+     5,
+     48,
+     95
+    ],
+    "start": "05:50",
+    "end": "09:30",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 4,
+  "pieces": [
+   {
+    "vehicle": 12,
+    "trips": [
+     10,
+     69
+    ],
+    "start": "06:00",
+    "end": "08:46",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 12,
+    "trips": [
+     135,
+     175
+    ],
+    "start": "09:36",
+    "end": "12:10",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 5,
+  "pieces": [
+   {
+    "vehicle": 13,
+    "trips": [
+     9,
+     56,
+     106
+    ],
+    "start": "06:00",
+    "end": "09:54",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 6,
+  "pieces": [
+   {
+    "vehicle": 15,
+    "trips": [
+     2,
+     45
+    ],
+    "start": "05:40",
+    "end": "08:12",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 24,
+    "trips": [
+     97
+    ],
+    "start": "08:25",
+    "end": "09:35",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 24,
+    "trips": [
+     164
+    ],
+    "start": "10:36",
+    "end": "11:46",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 7,
+  "pieces": [
+   {
+    "vehicle": 11,
+    "trips": [
+     17,
+     63,
+     110
+    ],
+    "start": "06:16",
+    "end": "09:58",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 18,
+    "trips": [
+     169
+    ],
+    "start": "10:44",
+    "end": "11:54",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 18,
+    "trips": [
+     213
+    ],
+    "start": "12:38",
+    "end": "13:48",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 19,
+    "trips": [
+     237
+    ],
+    "start": "13:48",
+    "end": "14:58",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 8,
+  "pieces": [
+   {
+    "vehicle": 3,
+    "trips": [
+     21
+    ],
+    "start": "06:24",
+    "end": "07:34",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 3,
+    "trips": [
+     129
+    ],
+    "start": "09:24",
+    "end": "10:34",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 17,
+    "trips": [
+     181
+    ],
+    "start": "11:16",
+    "end": "12:26",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 5,
+    "trips": [
+     211
+    ],
+    "start": "12:36",
+    "end": "13:46",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 9,
+  "pieces": [
+   {
+    "vehicle": 23,
+    "trips": [
+     20,
+     78
+    ],
+    "start": "06:24",
+    "end": "09:00",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 23,
+    "trips": [
+     141
+    ],
+    "start": "09:48",
+    "end": "10:58",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 23,
+    "trips": [
+     192,
+     221,
+     253
+    ],
+    "start": "11:40",
+    "end": "15:37",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 10,
+  "pieces": [
+   {
+    "vehicle": 28,
+    "trips": [
+     24,
+     73
+    ],
+    "start": "06:31",
+    "end": "08:53",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 28,
+    "trips": [
+     178
+    ],
+    "start": "11:08",
+    "end": "12:18",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 11,
+  "pieces": [
+   {
+    "vehicle": 26,
+    "trips": [
+     25,
+     72,
+     113
+    ],
+    "start": "06:31",
+    "end": "10:06",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 26,
+    "trips": [
+     185
+    ],
+    "start": "11:28",
+    "end": "12:38",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 4,
+    "trips": [
+     217
+    ],
+    "start": "12:48",
+    "end": "13:58",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 4,
+    "trips": [
+     255
+    ],
+    "start": "14:32",
+    "end": "15:42",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 12,
+  "pieces": [
+   {
+    "vehicle": 18,
+    "trips": [
+     28,
+     80,
+     122
+    ],
+    "start": "06:38",
+    "end": "10:22",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 21,
+    "trips": [
+     171
+    ],
+    "start": "10:52",
+    "end": "12:02",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 13,
+  "pieces": [
+   {
+    "vehicle": 29,
+    "trips": [
+     27,
+     81,
+     125
+    ],
+    "start": "06:38",
+    "end": "10:26",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 14,
+  "pieces": [
+   {
+    "vehicle": 14,
+    "trips": [
+     33
+    ],
+    "start": "06:45",
+    "end": "07:55",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 14,
+    "trips": [
+     112,
+     152
+    ],
+    "start": "08:52",
+    "end": "11:20",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 11,
+    "trips": [
+     286,
+     331,
+     377
+    ],
+    "start": "15:42",
+    "end": "19:26",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 15,
+  "pieces": [
+   {
+    "vehicle": 30,
+    "trips": [
+     36
+    ],
+    "start": "06:50",
+    "end": "08:00",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 7,
+    "trips": [
+     85
+    ],
+    "start": "08:04",
+    "end": "09:14",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 30,
+    "trips": [
+     162
+    ],
+    "start": "10:30",
+    "end": "11:40",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 30,
+    "trips": [
+     244
+    ],
+    "start": "14:00",
+    "end": "15:10",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 16,
+  "pieces": [
+   {
+    "vehicle": 1,
+    "trips": [
+     40,
+     100
+    ],
+    "start": "06:56",
+    "end": "09:42",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 1,
+    "trips": [
+     146
+    ],
+    "start": "09:56",
+    "end": "11:06",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 17,
+  "pieces": [
+   {
+    "vehicle": 9,
+    "trips": [
+     42,
+     98,
+     139
+    ],
+    "start": "06:58",
+    "end": "10:54",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 18,
+  "pieces": [
+   {
+    "vehicle": 10,
+    "trips": [
+     43,
+     104
+    ],
+    "start": "07:01",
+    "end": "09:46",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 10,
+    "trips": [
+     148
+    ],
+    "start": "10:00",
+    "end": "11:10",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 19,
+  "pieces": [
+   {
+    "vehicle": 16,
+    "trips": [
+     49,
+     92,
+     138
+    ],
+    "start": "07:08",
+    "end": "10:50",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 16,
+    "trips": [
+     196,
+     226
+    ],
+    "start": "11:52",
+    "end": "14:22",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 20,
+  "pieces": [
+   {
+    "vehicle": 20,
+    "trips": [
+     51
+    ],
+    "start": "07:10",
+    "end": "08:20",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 20,
+    "trips": [
+     120
+    ],
+    "start": "09:08",
+    "end": "10:18",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 20,
+    "trips": [
+     172,
+     203
+    ],
+    "start": "10:52",
+    "end": "13:22",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 21,
+  "pieces": [
+   {
+    "vehicle": 19,
+    "trips": [
+     54,
+     105
+    ],
+    "start": "07:15",
+    "end": "09:50",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 19,
+    "trips": [
+     156
+    ],
+    "start": "10:20",
+    "end": "11:30",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 19,
+    "trips": [
+     200
+    ],
+    "start": "12:04",
+    "end": "13:14",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 10,
+    "trips": [
+     229
+    ],
+    "start": "13:24",
+    "end": "14:34",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 22,
+  "pieces": [
+   {
+    "vehicle": 5,
+    "trips": [
+     60,
+     116
+    ],
+    "start": "07:22",
+    "end": "10:10",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 5,
+    "trips": [
+     157
+    ],
+    "start": "10:20",
+    "end": "11:30",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 9,
+    "trips": [
+     207
+    ],
+    "start": "12:24",
+    "end": "13:34",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 23,
+  "pieces": [
+   {
+    "vehicle": 24,
+    "trips": [
+     16
+    ],
+    "start": "06:16",
+    "end": "07:26",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 25,
+    "trips": [
+     70
+    ],
+    "start": "07:36",
+    "end": "08:46",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 25,
+    "trips": [
+     133,
+     177
+    ],
+    "start": "09:32",
+    "end": "12:14",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP1",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 24,
+  "pieces": [
+   {
+    "vehicle": 2,
+    "trips": [
+     84,
+     131
+    ],
+    "start": "08:04",
+    "end": "10:38",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 2,
+    "trips": [
+     182
+    ],
+    "start": "11:18",
+    "end": "12:28",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 12,
+    "trips": [
+     209
+    ],
+    "start": "12:28",
+    "end": "13:38",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 25,
+  "pieces": [
+   {
+    "vehicle": 6,
+    "trips": [
+     1,
+     32
+    ],
+    "start": "05:30",
+    "end": "07:54",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 4,
+    "trips": [
+     89
+    ],
+    "start": "08:11",
+    "end": "09:21",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 4,
+    "trips": [
+     149
+    ],
+    "start": "10:04",
+    "end": "11:14",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 26,
+  "pieces": [
+   {
+    "vehicle": 27,
+    "trips": [
+     37,
+     90
+    ],
+    "start": "06:52",
+    "end": "09:22",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 8,
+    "trips": [
+     144
+    ],
+    "start": "09:52",
+    "end": "11:02",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 8,
+    "trips": [
+     190,
+     220,
+     247
+    ],
+    "start": "11:38",
+    "end": "15:22",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 27,
+  "pieces": [
+   {
+    "vehicle": 29,
+    "trips": [
+     166
+    ],
+    "start": "10:40",
+    "end": "11:50",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 29,
+    "trips": [
+     216,
+     245,
+     275
+    ],
+    "start": "12:48",
+    "end": "16:28",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 28,
+  "pieces": [
+   {
+    "vehicle": 21,
+    "trips": [
+     12,
+     64
+    ],
+    "start": "06:08",
+    "end": "08:39",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 11,
+    "trips": [
+     154
+    ],
+    "start": "10:12",
+    "end": "11:22",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 13,
+    "trips": [
+     186
+    ],
+    "start": "11:28",
+    "end": "12:38",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 29,
+  "pieces": [
+   {
+    "vehicle": 14,
+    "trips": [
+     194,
+     222
+    ],
+    "start": "11:48",
+    "end": "14:18",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 14,
+    "trips": [
+     258
+    ],
+    "start": "14:42",
+    "end": "15:52",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 14,
+    "trips": [
+     307,
+     358
+    ],
+    "start": "16:22",
+    "end": "18:54",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 30,
+  "pieces": [
+   {
+    "vehicle": 24,
+    "trips": [
+     228
+    ],
+    "start": "13:18",
+    "end": "14:28",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 17,
+    "trips": [
+     267,
+     303,
+     356
+    ],
+    "start": "15:02",
+    "end": "18:47",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 17,
+    "trips": [
+     407
+    ],
+    "start": "19:22",
+    "end": "20:32",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 31,
+  "pieces": [
+   {
+    "vehicle": 21,
+    "trips": [
+     268,
+     311,
+     357
+    ],
+    "start": "15:03",
+    "end": "18:50",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 32,
+  "pieces": [
+   {
+    "vehicle": 22,
+    "trips": [
+     238
+    ],
+    "start": "13:48",
+    "end": "14:58",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 1,
+    "trips": [
+     271,
+     310
+    ],
+    "start": "15:10",
+    "end": "17:39",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 8,
+    "trips": [
+     393
+    ],
+    "start": "18:52",
+    "end": "20:02",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 33,
+  "pieces": [
+   {
+    "vehicle": 6,
+    "trips": [
+     272,
+     306,
+     361
+    ],
+    "start": "15:12",
+    "end": "18:58",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 6,
+    "trips": [
+     418
+    ],
+    "start": "19:58",
+    "end": "21:08",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 34,
+  "pieces": [
+   {
+    "vehicle": 13,
+    "trips": [
+     284,
+     329,
+     374
+    ],
+    "start": "15:36",
+    "end": "19:22",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 13,
+    "trips": [
+     430
+    ],
+    "start": "20:40",
+    "end": "21:50",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 2,
+    "trips": [
+     449
+    ],
+    "start": "22:09",
+    "end": "23:19",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 35,
+  "pieces": [
+   {
+    "vehicle": 12,
+    "trips": [
+     283
+    ],
+    "start": "15:34",
+    "end": "16:44",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 8,
+    "trips": [
+     323
+    ],
+    "start": "16:48",
+    "end": "17:58",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 26,
+    "trips": [
+     373
+    ],
+    "start": "18:08",
+    "end": "19:18",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 26,
+    "trips": [
+     431
+    ],
+    "start": "20:49",
+    "end": "21:59",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 36,
+  "pieces": [
+   {
+    "vehicle": 1,
+    "trips": [
+     230
+    ],
+    "start": "13:28",
+    "end": "14:38",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 2,
+    "trips": [
+     290,
+     342
+    ],
+    "start": "15:50",
+    "end": "18:28",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 2,
+    "trips": [
+     399
+    ],
+    "start": "19:02",
+    "end": "20:12",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 37,
+  "pieces": [
+   {
+    "vehicle": 16,
+    "trips": [
+     291,
+     341,
+     387
+    ],
+    "start": "15:52",
+    "end": "19:50",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 21,
+    "trips": [
+     426,
+     445
+    ],
+    "start": "20:24",
+    "end": "23:03",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP1",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 38,
+  "pieces": [
+   {
+    "vehicle": 24,
+    "trips": [
+     294,
+     340,
+     385
+    ],
+    "start": "15:58",
+    "end": "19:42",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 24,
+    "trips": [
+     429
+    ],
+    "start": "20:33",
+    "end": "21:43",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 39,
+  "pieces": [
+   {
+    "vehicle": 27,
+    "trips": [
+     299,
+     350
+    ],
+    "start": "16:08",
+    "end": "18:40",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 27,
+    "trips": [
+     421
+    ],
+    "start": "20:03",
+    "end": "21:13",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 27,
+    "trips": [
+     448
+    ],
+    "start": "22:08",
+    "end": "23:18",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 40,
+  "pieces": [
+   {
+    "vehicle": 28,
+    "trips": [
+     302
+    ],
+    "start": "16:14",
+    "end": "17:24",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 28,
+    "trips": [
+     370
+    ],
+    "start": "18:04",
+    "end": "19:14",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 28,
+    "trips": [
+     424
+    ],
+    "start": "20:10",
+    "end": "21:20",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 18,
+    "trips": [
+     442
+    ],
+    "start": "21:37",
+    "end": "22:47",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 41,
+  "pieces": [
+   {
+    "vehicle": 29,
+    "trips": [
+     315,
+     365
+    ],
+    "start": "16:36",
+    "end": "19:02",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 14,
+    "trips": [
+     415,
+     436
+    ],
+    "start": "19:48",
+    "end": "22:22",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 30,
+    "trips": [
+     451
+    ],
+    "start": "22:25",
+    "end": "23:35",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 42,
+  "pieces": [
+   {
+    "vehicle": 3,
+    "trips": [
+     256
+    ],
+    "start": "14:36",
+    "end": "15:46",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 3,
+    "trips": [
+     317
+    ],
+    "start": "16:38",
+    "end": "17:48",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 3,
+    "trips": [
+     392
+    ],
+    "start": "18:50",
+    "end": "20:00",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 3,
+    "trips": [
+     433
+    ],
+    "start": "20:56",
+    "end": "22:06",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 43,
+  "pieces": [
+   {
+    "vehicle": 15,
+    "trips": [
+     318,
+     367,
+     400
+    ],
+    "start": "16:42",
+    "end": "20:20",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 23,
+    "trips": [
+     439
+    ],
+    "start": "21:24",
+    "end": "22:34",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 44,
+  "pieces": [
+   {
+    "vehicle": 11,
+    "trips": [
+     204
+    ],
+    "start": "12:16",
+    "end": "13:26",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 13,
+    "trips": [
+     234
+    ],
+    "start": "13:36",
+    "end": "14:46",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 20,
+    "trips": [
+     264
+    ],
+    "start": "14:54",
+    "end": "16:04",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 23,
+    "trips": [
+     319,
+     366
+    ],
+    "start": "16:45",
+    "end": "19:06",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP1",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 45,
+  "pieces": [
+   {
+    "vehicle": 2,
+    "trips": [
+     242
+    ],
+    "start": "13:58",
+    "end": "15:08",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 7,
+    "trips": [
+     277
+    ],
+    "start": "15:26",
+    "end": "16:36",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 30,
+    "trips": [
+     326
+    ],
+    "start": "16:54",
+    "end": "18:04",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 30,
+    "trips": [
+     389
+    ],
+    "start": "18:42",
+    "end": "19:52",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 46,
+  "pieces": [
+   {
+    "vehicle": 25,
+    "trips": [
+     251,
+     296
+    ],
+    "start": "14:22",
+    "end": "17:10",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 19,
+    "trips": [
+     337
+    ],
+    "start": "17:10",
+    "end": "18:20",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 19,
+    "trips": [
+     398
+    ],
+    "start": "19:00",
+    "end": "20:10",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 47,
+  "pieces": [
+   {
+    "vehicle": 10,
+    "trips": [
+     276
+    ],
+    "start": "15:20",
+    "end": "16:30",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 10,
+    "trips": [
+     338,
+     384,
+     414
+    ],
+    "start": "17:11",
+    "end": "20:56",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 48,
+  "pieces": [
+   {
+    "vehicle": 26,
+    "trips": [
+     287
+    ],
+    "start": "15:44",
+    "end": "16:54",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 22,
+    "trips": [
+     347
+    ],
+    "start": "17:23",
+    "end": "18:33",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 22,
+    "trips": [
+     425
+    ],
+    "start": "20:18",
+    "end": "21:28",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 15,
+    "trips": [
+     441
+    ],
+    "start": "21:36",
+    "end": "22:46",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 49,
+  "pieces": [
+   {
+    "vehicle": 9,
+    "trips": [
+     260,
+     298
+    ],
+    "start": "14:45",
+    "end": "17:16",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 4,
+    "trips": [
+     349
+    ],
+    "start": "17:25",
+    "end": "18:35",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 1,
+    "trips": [
+     401
+    ],
+    "start": "19:12",
+    "end": "20:22",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 50,
+  "pieces": [
+   {
+    "vehicle": 12,
+    "trips": [
+     351
+    ],
+    "start": "17:32",
+    "end": "18:42",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 12,
+    "trips": [
+     406
+    ],
+    "start": "19:22",
+    "end": "20:32",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 12,
+    "trips": [
+     438
+    ],
+    "start": "21:21",
+    "end": "22:31",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 24,
+    "trips": [
+     452
+    ],
+    "start": "22:35",
+    "end": "23:45",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 51,
+  "pieces": [
+   {
+    "vehicle": 28,
+    "trips": [
+     249
+    ],
+    "start": "14:18",
+    "end": "15:28",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 20,
+    "trips": [
+     332
+    ],
+    "start": "17:05",
+    "end": "18:15",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 9,
+    "trips": [
+     378
+    ],
+    "start": "18:20",
+    "end": "19:30",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 4,
+    "trips": [
+     410
+    ],
+    "start": "19:34",
+    "end": "20:44",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 52,
+  "pieces": [
+   {
+    "vehicle": 5,
+    "trips": [
+     334
+    ],
+    "start": "17:06",
+    "end": "18:16",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 25,
+    "trips": [
+     381
+    ],
+    "start": "18:24",
+    "end": "19:34",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 25,
+    "trips": [
+     435,
+     450
+    ],
+    "start": "21:05",
+    "end": "23:34",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 53,
+  "pieces": [
+   {
+    "vehicle": 19,
+    "trips": [
+     279
+    ],
+    "start": "15:28",
+    "end": "16:38",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 18,
+    "trips": [
+     325
+    ],
+    "start": "16:52",
+    "end": "18:02",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   },
+   {
+    "vehicle": 11,
+    "trips": [
+     411
+    ],
+    "start": "19:34",
+    "end": "20:44",
+    "from_stop": "4-CP2",
+    "to_stop": "4-CP1",
+    "route": "4"
+   },
+   {
+    "vehicle": 11,
+    "trips": [
+     444
+    ],
+    "start": "21:52",
+    "end": "23:02",
+    "from_stop": "4-CP1",
+    "to_stop": "4-CP2",
+    "route": "4"
+   }
+  ]
+ },
+ {
+  "driver": 54,
+  "pieces": [
+   {
+    "vehicle": 51,
+    "trips": [
+     4
+    ],
+    "start": "05:50",
+    "end": "06:40",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 51,
+    "trips": [
+     57,
+     103,
+     140
+    ],
+    "start": "07:20",
+    "end": "10:35",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 55,
+  "pieces": [
+   {
+    "vehicle": 50,
+    "trips": [
+     11
+    ],
+    "start": "06:04",
+    "end": "06:54",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 50,
+    "trips": [
+     67
+    ],
+    "start": "07:34",
+    "end": "08:24",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 50,
+    "trips": [
+     126,
+     155
+    ],
+    "start": "09:20",
+    "end": "11:06",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 51,
+    "trips": [
+     189
+    ],
+    "start": "11:38",
+    "end": "12:28",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 56,
+    "trips": [
+     210
+    ],
+    "start": "12:32",
+    "end": "13:22",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 56,
+  "pieces": [
+   {
+    "vehicle": 46,
+    "trips": [
+     14,
+     47
+    ],
+    "start": "06:10",
+    "end": "07:54",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 46,
+    "trips": [
+     107,
+     134
+    ],
+    "start": "08:45",
+    "end": "10:26",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 45,
+    "trips": [
+     163
+    ],
+    "start": "10:32",
+    "end": "11:22",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 57,
+  "pieces": [
+   {
+    "vehicle": 56,
+    "trips": [
+     39
+    ],
+    "start": "06:54",
+    "end": "07:44",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 49,
+    "trips": [
+     75
+    ],
+    "start": "07:46",
+    "end": "08:36",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 49,
+    "trips": [
+     151
+    ],
+    "start": "10:08",
+    "end": "10:58",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 46,
+    "trips": [
+     179,
+     205
+    ],
+    "start": "11:12",
+    "end": "13:08",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP1",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 58,
+  "pieces": [
+   {
+    "vehicle": 52,
+    "trips": [
+     23,
+     68,
+     99
+    ],
+    "start": "06:30",
+    "end": "09:20",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 52,
+    "trips": [
+     143,
+     170,
+     197
+    ],
+    "start": "09:52",
+    "end": "12:48",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 59,
+  "pieces": [
+   {
+    "vehicle": 43,
+    "trips": [
+     3
+    ],
+    "start": "05:50",
+    "end": "06:40",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 48,
+    "trips": [
+     31,
+     83
+    ],
+    "start": "06:44",
+    "end": "08:50",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 45,
+    "trips": [
+     111
+    ],
+    "start": "08:50",
+    "end": "09:40",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 60,
+  "pieces": [
+   {
+    "vehicle": 44,
+    "trips": [
+     41,
+     76,
+     115
+    ],
+    "start": "06:58",
+    "end": "09:50",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 54,
+    "trips": [
+     159
+    ],
+    "start": "10:26",
+    "end": "11:16",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 49,
+    "trips": [
+     259,
+     295,
+     324,
+     364
+    ],
+    "start": "14:44",
+    "end": "18:40",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP1",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 61,
+  "pieces": [
+   {
+    "vehicle": 49,
+    "trips": [
+     18
+    ],
+    "start": "06:18",
+    "end": "07:08",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 53,
+    "trips": [
+     50,
+     94,
+     132
+    ],
+    "start": "07:10",
+    "end": "10:20",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 53,
+    "trips": [
+     176
+    ],
+    "start": "11:02",
+    "end": "11:52",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 54,
+    "trips": [
+     195
+    ],
+    "start": "11:52",
+    "end": "12:42",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 62,
+  "pieces": [
+   {
+    "vehicle": 55,
+    "trips": [
+     53
+    ],
+    "start": "07:14",
+    "end": "08:04",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 55,
+    "trips": [
+     147
+    ],
+    "start": "10:00",
+    "end": "10:50",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 55,
+    "trips": [
+     184
+    ],
+    "start": "11:20",
+    "end": "12:10",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 55,
+    "trips": [
+     218
+    ],
+    "start": "12:52",
+    "end": "13:42",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 63,
+  "pieces": [
+   {
+    "vehicle": 47,
+    "trips": [
+     61,
+     91,
+     119
+    ],
+    "start": "07:24",
+    "end": "09:55",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 47,
+    "trips": [
+     188
+    ],
+    "start": "11:32",
+    "end": "12:22",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 47,
+    "trips": [
+     227,
+     254,
+     288
+    ],
+    "start": "13:18",
+    "end": "16:36",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 64,
+  "pieces": [
+   {
+    "vehicle": 48,
+    "trips": [
+     212
+    ],
+    "start": "12:38",
+    "end": "13:28",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 51,
+    "trips": [
+     231
+    ],
+    "start": "13:32",
+    "end": "14:22",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 56,
+    "trips": [
+     257
+    ],
+    "start": "14:38",
+    "end": "15:28",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 56,
+    "trips": [
+     308
+    ],
+    "start": "16:24",
+    "end": "17:14",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 56,
+    "trips": [
+     379
+    ],
+    "start": "18:22",
+    "end": "19:12",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 65,
+  "pieces": [
+   {
+    "vehicle": 45,
+    "trips": [
+     26,
+     58
+    ],
+    "start": "06:32",
+    "end": "08:12",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 50,
+    "trips": [
+     219
+    ],
+    "start": "12:58",
+    "end": "13:48",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 48,
+    "trips": [
+     246
+    ],
+    "start": "14:10",
+    "end": "15:00",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 48,
+    "trips": [
+     281,
+     316,
+     355,
+     383
+    ],
+    "start": "15:32",
+    "end": "19:20",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP2",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 66,
+  "pieces": [
+   {
+    "vehicle": 46,
+    "trips": [
+     239,
+     265,
+     300
+    ],
+    "start": "13:52",
+    "end": "17:00",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 46,
+    "trips": [
+     344
+    ],
+    "start": "17:20",
+    "end": "18:10",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 67,
+  "pieces": [
+   {
+    "vehicle": 52,
+    "trips": [
+     293
+    ],
+    "start": "15:56",
+    "end": "16:46",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 52,
+    "trips": [
+     348
+    ],
+    "start": "17:24",
+    "end": "18:14",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 52,
+    "trips": [
+     391
+    ],
+    "start": "18:44",
+    "end": "19:34",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 52,
+    "trips": [
+     434
+    ],
+    "start": "20:58",
+    "end": "21:48",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 47,
+    "trips": [
+     446
+    ],
+    "start": "22:00",
+    "end": "22:50",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 68,
+  "pieces": [
+   {
+    "vehicle": 44,
+    "trips": [
+     241
+    ],
+    "start": "13:58",
+    "end": "14:48",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 50,
+    "trips": [
+     266
+    ],
+    "start": "15:00",
+    "end": "15:50",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 53,
+    "trips": [
+     309,
+     354
+    ],
+    "start": "16:24",
+    "end": "18:24",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 53,
+    "trips": [
+     409
+    ],
+    "start": "19:34",
+    "end": "20:24",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 49,
+    "trips": [
+     427
+    ],
+    "start": "20:32",
+    "end": "21:22",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 48,
+    "trips": [
+     440
+    ],
+    "start": "21:28",
+    "end": "22:18",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 69,
+  "pieces": [
+   {
+    "vehicle": 45,
+    "trips": [
+     235
+    ],
+    "start": "13:38",
+    "end": "14:28",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 45,
+    "trips": [
+     273
+    ],
+    "start": "15:14",
+    "end": "16:04",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 45,
+    "trips": [
+     314,
+     360
+    ],
+    "start": "16:36",
+    "end": "18:38",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 45,
+    "trips": [
+     403,
+     422
+    ],
+    "start": "19:16",
+    "end": "21:00",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP2",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 70,
+  "pieces": [
+   {
+    "vehicle": 53,
+    "trips": [
+     225,
+     248,
+     278
+    ],
+    "start": "13:12",
+    "end": "16:18",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 50,
+    "trips": [
+     330,
+     369,
+     395,
+     416
+    ],
+    "start": "17:00",
+    "end": "20:40",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP2",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 71,
+  "pieces": [
+   {
+    "vehicle": 51,
+    "trips": [
+     274
+    ],
+    "start": "15:16",
+    "end": "16:06",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 47,
+    "trips": [
+     333,
+     372,
+     402
+    ],
+    "start": "17:06",
+    "end": "20:04",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 72,
+  "pieces": [
+   {
+    "vehicle": 54,
+    "trips": [
+     34,
+     86,
+     124
+    ],
+    "start": "06:46",
+    "end": "10:05",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 44,
+    "trips": [
+     168
+    ],
+    "start": "10:44",
+    "end": "11:34",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 44,
+    "trips": [
+     202
+    ],
+    "start": "12:12",
+    "end": "13:02",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 73,
+  "pieces": [
+   {
+    "vehicle": 55,
+    "trips": [
+     301
+    ],
+    "start": "16:12",
+    "end": "17:02",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 51,
+    "trips": [
+     343
+    ],
+    "start": "17:20",
+    "end": "18:10",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 51,
+    "trips": [
+     386,
+     408
+    ],
+    "start": "18:40",
+    "end": "20:20",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 47,
+    "trips": [
+     428
+    ],
+    "start": "20:32",
+    "end": "21:22",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 53,
+    "trips": [
+     443
+    ],
+    "start": "21:38",
+    "end": "22:28",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 74,
+  "pieces": [
+   {
+    "vehicle": 44,
+    "trips": [
+     339
+    ],
+    "start": "17:12",
+    "end": "18:02",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 55,
+    "trips": [
+     376
+    ],
+    "start": "18:16",
+    "end": "19:06",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 55,
+    "trips": [
+     417
+    ],
+    "start": "19:52",
+    "end": "20:42",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 46,
+    "trips": [
+     432,
+     447
+    ],
+    "start": "20:54",
+    "end": "22:50",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP1",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 75,
+  "pieces": [
+   {
+    "vehicle": 44,
+    "trips": [
+     285
+    ],
+    "start": "15:42",
+    "end": "16:32",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   },
+   {
+    "vehicle": 54,
+    "trips": [
+     322
+    ],
+    "start": "16:48",
+    "end": "17:38",
+    "from_stop": "60-CP2",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 54,
+    "trips": [
+     394,
+     423
+    ],
+    "start": "18:58",
+    "end": "21:00",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP1",
+    "route": "60"
+   },
+   {
+    "vehicle": 56,
+    "trips": [
+     437
+    ],
+    "start": "21:16",
+    "end": "22:06",
+    "from_stop": "60-CP1",
+    "to_stop": "60-CP2",
+    "route": "60"
+   }
+  ]
+ },
+ {
+  "driver": 76,
+  "pieces": [
+   {
+    "vehicle": 42,
+    "trips": [
+     71,
+     96
+    ],
+    "start": "07:38",
+    "end": "08:57",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 42,
+    "trips": [
+     142
+    ],
+    "start": "09:50",
+    "end": "10:25",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 39,
+    "trips": [
+     160
+    ],
+    "start": "10:28",
+    "end": "11:03",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 37,
+    "trips": [
+     280,
+     304,
+     327,
+     363
+    ],
+    "start": "15:32",
+    "end": "18:25",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP1",
+    "route": "59"
+   }
+  ]
+ },
+ {
+  "driver": 77,
+  "pieces": [
+   {
+    "vehicle": 38,
+    "trips": [
+     22,
+     55
+    ],
+    "start": "06:30",
+    "end": "07:51",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 35,
+    "trips": [
+     87
+    ],
+    "start": "08:06",
+    "end": "08:41",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 37,
+    "trips": [
+     137,
+     165
+    ],
+    "start": "09:40",
+    "end": "11:15",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 33,
+    "trips": [
+     336,
+     362,
+     382
+    ],
+    "start": "17:10",
+    "end": "19:05",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   }
+  ]
+ },
+ {
+  "driver": 78,
+  "pieces": [
+   {
+    "vehicle": 34,
+    "trips": [
+     30,
+     66,
+     93,
+     114
+    ],
+    "start": "06:42",
+    "end": "09:33",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 34,
+    "trips": [
+     150,
+     174,
+     191,
+     208
+    ],
+    "start": "10:06",
+    "end": "13:01",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP1",
+    "route": "59"
+   }
+  ]
+ },
+ {
+  "driver": 79,
+  "pieces": [
+   {
+    "vehicle": 39,
+    "trips": [
+     35,
+     65,
+     102,
+     136
+    ],
+    "start": "06:50",
+    "end": "10:13",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 31,
+    "trips": [
+     167
+    ],
+    "start": "10:44",
+    "end": "11:19",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 40,
+    "trips": [
+     183
+    ],
+    "start": "11:20",
+    "end": "11:55",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 33,
+    "trips": [
+     201
+    ],
+    "start": "12:06",
+    "end": "12:41",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 33,
+    "trips": [
+     233,
+     250,
+     269,
+     292,
+     312
+    ],
+    "start": "13:36",
+    "end": "17:09",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   }
+  ]
+ },
+ {
+  "driver": 80,
+  "pieces": [
+   {
+    "vehicle": 37,
+    "trips": [
+     232
+    ],
+    "start": "13:34",
+    "end": "14:09",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 34,
+    "trips": [
+     252
+    ],
+    "start": "14:24",
+    "end": "14:59",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 39,
+    "trips": [
+     289,
+     321,
+     352,
+     375
+    ],
+    "start": "15:50",
+    "end": "18:51",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP1",
+    "route": "59"
+   }
+  ]
+ },
+ {
+  "driver": 81,
+  "pieces": [
+   {
+    "vehicle": 41,
+    "trips": [
+     19
+    ],
+    "start": "06:22",
+    "end": "06:57",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 36,
+    "trips": [
+     46,
+     82,
+     101,
+     121
+    ],
+    "start": "07:04",
+    "end": "09:45",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 36,
+    "trips": [
+     158,
+     180,
+     198,
+     214
+    ],
+    "start": "10:22",
+    "end": "13:21",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP1",
+    "route": "59"
+   }
+  ]
+ },
+ {
+  "driver": 82,
+  "pieces": [
+   {
+    "vehicle": 32,
+    "trips": [
+     52,
+     88,
+     117
+    ],
+    "start": "07:14",
+    "end": "09:37",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 35,
+    "trips": [
+     145
+    ],
+    "start": "09:56",
+    "end": "10:31",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 32,
+    "trips": [
+     187
+    ],
+    "start": "11:32",
+    "end": "12:07",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 32,
+    "trips": [
+     215
+    ],
+    "start": "12:48",
+    "end": "13:23",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 42,
+    "trips": [
+     346
+    ],
+    "start": "17:22",
+    "end": "17:57",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   }
+  ]
+ },
+ {
+  "driver": 83,
+  "pieces": [
+   {
+    "vehicle": 35,
+    "trips": [
+     7,
+     29
+    ],
+    "start": "06:00",
+    "end": "07:15",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 31,
+    "trips": [
+     62
+    ],
+    "start": "07:26",
+    "end": "08:01",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 38,
+    "trips": [
+     123,
+     153,
+     173,
+     193,
+     206
+    ],
+    "start": "09:14",
+    "end": "12:59",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   }
+  ]
+ },
+ {
+  "driver": 84,
+  "pieces": [
+   {
+    "vehicle": 42,
+    "trips": [
+     8
+    ],
+    "start": "06:00",
+    "end": "06:35",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 37,
+    "trips": [
+     38
+    ],
+    "start": "06:54",
+    "end": "07:29",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 40,
+    "trips": [
+     74,
+     109,
+     128
+    ],
+    "start": "07:44",
+    "end": "09:59",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   }
+  ]
+ },
+ {
+  "driver": 85,
+  "pieces": [
+   {
+    "vehicle": 40,
+    "trips": [
+     223
+    ],
+    "start": "13:10",
+    "end": "13:45",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 41,
+    "trips": [
+     243
+    ],
+    "start": "14:00",
+    "end": "14:35",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 41,
+    "trips": [
+     270
+    ],
+    "start": "15:10",
+    "end": "15:45",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 41,
+    "trips": [
+     305
+    ],
+    "start": "16:20",
+    "end": "16:55",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 41,
+    "trips": [
+     353
+    ],
+    "start": "17:34",
+    "end": "18:09",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 37,
+    "trips": [
+     396,
+     413
+    ],
+    "start": "19:00",
+    "end": "20:15",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP1",
+    "route": "59"
+   }
+  ]
+ },
+ {
+  "driver": 86,
+  "pieces": [
+   {
+    "vehicle": 34,
+    "trips": [
+     313,
+     345,
+     368
+    ],
+    "start": "16:34",
+    "end": "18:37",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 40,
+    "trips": [
+     388
+    ],
+    "start": "18:42",
+    "end": "19:17",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 38,
+    "trips": [
+     405
+    ],
+    "start": "19:20",
+    "end": "19:55",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 34,
+    "trips": [
+     419
+    ],
+    "start": "20:00",
+    "end": "20:35",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   }
+  ]
+ },
+ {
+  "driver": 87,
+  "pieces": [
+   {
+    "vehicle": 39,
+    "trips": [
+     224,
+     240
+    ],
+    "start": "13:12",
+    "end": "14:33",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 36,
+    "trips": [
+     262
+    ],
+    "start": "14:48",
+    "end": "15:23",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 32,
+    "trips": [
+     282
+    ],
+    "start": "15:34",
+    "end": "16:09",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 32,
+    "trips": [
+     320,
+     359,
+     380
+    ],
+    "start": "16:46",
+    "end": "18:59",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   }
+  ]
+ },
+ {
+  "driver": 88,
+  "pieces": [
+   {
+    "vehicle": 38,
+    "trips": [
+     261
+    ],
+    "start": "14:46",
+    "end": "15:21",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 38,
+    "trips": [
+     297
+    ],
+    "start": "16:06",
+    "end": "16:41",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 36,
+    "trips": [
+     328
+    ],
+    "start": "16:58",
+    "end": "17:33",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 36,
+    "trips": [
+     371,
+     397
+    ],
+    "start": "18:06",
+    "end": "19:35",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 33,
+    "trips": [
+     412
+    ],
+    "start": "19:40",
+    "end": "20:15",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   }
+  ]
+ },
+ {
+  "driver": 89,
+  "pieces": [
+   {
+    "vehicle": 35,
+    "trips": [
+     335
+    ],
+    "start": "17:10",
+    "end": "17:45",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 35,
+    "trips": [
+     390
+    ],
+    "start": "18:44",
+    "end": "19:19",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   },
+   {
+    "vehicle": 42,
+    "trips": [
+     404
+    ],
+    "start": "19:20",
+    "end": "19:55",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   },
+   {
+    "vehicle": 32,
+    "trips": [
+     420
+    ],
+    "start": "20:00",
+    "end": "20:35",
+    "from_stop": "59-CP2",
+    "to_stop": "59-CP1",
+    "route": "59"
+   }
+  ]
+ },
+ {
+  "driver": 90,
+  "pieces": [
+   {
+    "vehicle": 33,
+    "trips": [
+     15,
+     44,
+     79,
+     108,
+     130
+    ],
+    "start": "06:15",
+    "end": "10:01",
+    "from_stop": "59-CP1",
+    "to_stop": "59-CP2",
+    "route": "59"
+   }
+  ]
+ }
+]

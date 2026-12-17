@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1f5f9">
+<title></title>
+<script>
+// set before the first paint so the page does not flash
+function setTheme(dark){
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  document.querySelector('meta[name=theme-color]').content=dark?'#0a1222':'#f1f5f9';
+}
+try{ setTheme(localStorage.getItem('bus-demo-theme')==='dark'); }catch{ setTheme(false); }
+</script>
+<style>
+/* light and dark; --r0..4 are the route colours (checked for colour blindness), --on0..4 the text on them */
+:root{color-scheme:light;--bar:0px;
+ --ground:#f1f5f9;--sheet:#ffffff;--ink:#0f172a;--ink-2:#475569;--line:#e2e8f0;--edge:#64748b;--wash:#f1f5f9;--lift:#cbd5e1;
+ --accent:#1d4ed8;--on-accent:#ffffff;--pick:#dbeafe;
+ --r0:#2563eb;--r1:#f97316;--r2:#0d9488;--r3:#a16207;--r4:#c084fc;
+ --on0:#fff;--on1:#0b1218;--on2:#0b1218;--on3:#fff;--on4:#0b1218;
+ --shade:rgb(15 23 42/.14);
+ --sans:-apple-system,"Segoe UI",Inter,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+ --label:46px;--pad:clamp(16px,2.2vw,32px)}
+:root[data-theme=dark]{color-scheme:dark;
+ --ground:#0a1222;--sheet:#142039;--ink:#f5f3ec;--ink-2:#c3cad8;--line:#26355a;--edge:#8896b3;--wash:#26355a;--lift:#374a75;
+ --accent:#f2d9a0;--on-accent:#0a1222;--pick:#3a4568;
+ --r0:#3b82f6;--r1:#ea580c;--r2:#14b8a6;--r3:#fbbf24;--r4:#c4b5fd;
+ --on0:#020617;--on1:#020617;--on2:#020617;--on3:#020617;--on4:#020617;
+ --shade:rgb(0 0 0/.35)}
+*{box-sizing:border-box}
+html{scroll-padding:var(--bar) 0 calc(var(--dock,0px) + 12px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 15px/1.45 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body.docked{padding-bottom:var(--dock,0px)}
+h1,h2,h3,p,ol,table,fieldset{margin:0;padding:0;border:0}
+ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+::selection{background:var(--ink);color:var(--ground)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.top :focus-visible,tr.now :focus-visible,.dock :focus-visible{outline-color:var(--accent)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* shell */
+.top{background:var(--sheet);color:var(--ink);padding:14px var(--pad) 8px}
+.bar-top{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap}
+h1{line-height:1.3;font-size:15px;font-weight:600}
+.levels{margin-left:auto;display:flex;align-items:center;gap:12px}
+.seg{display:flex;gap:2px;padding:3px;border-radius:8px;background:var(--ground);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.seg label{position:relative;display:flex;align-items:baseline;gap:6px;padding:5px 12px;border-radius:6px;font-size:14px;cursor:pointer;transition:background-color .15s}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg b{line-height:1.3;font-size:14px;font-weight:600}
+.seg span{color:var(--ink-2);white-space:nowrap;font-size:12px}
+.seg label:hover{background:color-mix(in srgb,var(--lift) 50%,transparent)}
+.seg label:has(:checked){background:var(--lift);font-weight:500;box-shadow:inset 0 0 0 1.5px var(--accent)}
+.seg label:has(:checked) span{color:inherit}
+.seg label:has(:focus-visible),.seg label:has(:checked):has(:focus-visible){box-shadow:inset 0 0 0 2px var(--on-accent),inset 0 0 0 4px var(--accent)}
+.lang{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border:1px solid var(--lift);border-radius:8px;background:var(--wash);font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap}
+.lang:hover{background:var(--lift)}
+h2{line-height:1.2;text-wrap:balance;word-break:keep-all;font-size:26px;font-weight:600;letter-spacing:-.022em;margin-top:22px}
+
+/* the four rules */
+.rules{background:var(--sheet);padding:6px var(--pad) 18px;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead th{font-weight:500;line-height:1.25;color:var(--ink-2);text-align:left;vertical-align:bottom;padding:8px 12px 9px;font-size:12px}
+col.rule{width:13%}col.num{width:15%}col.chk{width:14.5%}
+tbody tr{cursor:pointer;border-top:1px solid var(--line)}
+tbody th,tbody td{padding:0 12px;text-align:left;font-weight:500;transition:background-color .15s;height:42px}
+tbody tr:hover>*{background:var(--wash)}
+tbody tr.now>*{background:var(--pick)}
+tbody tr.now{border-color:transparent}
+tbody tr.now>:first-child{border-radius:6px 0 0 6px}
+tbody tr.now>:last-child{border-radius:0 6px 6px 0}
+.choose,td.drv{white-space:nowrap}
+.choose{display:flex;align-items:center;gap:10px;cursor:pointer}
+.choose input{appearance:none;flex:none;margin:0;border:1.5px solid var(--edge);border-radius:50%;background:var(--sheet);cursor:pointer;width:16px;height:16px}
+.choose input:checked{border:5px solid var(--accent);background:var(--sheet)}
+.fig{display:flex;align-items:center;gap:10px}
+.fig b,.count{font-size:15px;font-weight:500}
+.fig b{flex:none;min-width:3.1em}
+.fig.best b{font-weight:600}
+.tag{flex:none;width:3.4em;font-weight:500;color:var(--ink-2);font-size:12px}
+.best .tag{font-weight:600;color:var(--accent)}
+.single .tag{display:none}
+.note{max-width:54em;line-height:1.5;color:var(--ink-2);text-wrap:pretty;font-size:13px}
+.rules .note{padding:8px 12px 0}
+.charts+.note{margin-top:14px}
+.count{display:inline-flex;align-items:center;gap:6px;min-height:30px}
+button.count{justify-content:center;min-width:42px;padding:0 8px;border:1px solid var(--lift);border-radius:7px;background:var(--wash);font-size:14px;font-weight:600;transition:background-color .15s}
+button.count:disabled{border-color:transparent;background:none;cursor:inherit}
+button.count:not(:disabled):hover{background:var(--lift)}
+button.count[aria-pressed=true],button.count[aria-pressed=true]:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.unit,.brief{display:none}
+.single tbody tr:not(.now),.single .choose input,.single td.drv{display:none}
+.single tbody tr,.single .choose{cursor:default}
+.roll-num{position:relative;display:inline-block;overflow:clip;vertical-align:bottom;white-space:nowrap}
+.roll-num span{display:block}
+.roll-num .out{position:absolute;inset:0}
+.warn{flex:none;width:13px;height:13px;fill:currentColor}
+
+/* charts */
+main{padding:16px var(--pad) 28px}
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-bottom:12px}
+.plates{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.cap{font-size:14px;color:var(--ink-2);white-space:nowrap}
+.plate{display:flex;align-items:center;justify-content:center;gap:7px;height:30px;padding:0 12px;border:1px solid var(--lift);border-radius:8px;background:var(--sheet)}
+.plate::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--fill)}
+.plate b{line-height:24px;font-size:14px;font-weight:500}
+.plate:hover{background:var(--wash);border-color:var(--edge)}
+.plate[aria-pressed=true]{box-shadow:0 0 0 1px var(--accent);border-color:var(--accent);background:var(--pick)}
+.zoom{margin-left:auto;display:flex;align-items:center;gap:10px}
+.keys{display:none}
+main:has(.gantt :focus-visible) .keys{display:inline}
+main:has(.gantt :focus-visible) .hint{display:none}
+.charts{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:960px){
+ .charts{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;row-gap:0}
+ .charts .panel{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-self:stretch}
+ .panel header{align-content:start}
+ .large .gantt{mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+ .large .rows{padding-bottom:30px}
+}
+.panel{background:var(--sheet);overflow:clip;align-self:start;border:1px solid var(--line);border-radius:12px}
+.panel header{flex-wrap:wrap;display:flex;align-items:baseline;gap:10px;padding:14px 16px 8px}
+h3{line-height:1.3;font-size:15px;font-weight:600}
+.panel header p{color:var(--ink-2);font-size:13px}
+.panel header .key{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:12px}
+.key i{display:none;width:5px;height:12px;background:var(--ink)}
+.panel:has(.thin) .key i{display:block}
+.panel:has(.thin) .key .warn{display:none}
+.gantt{position:relative;overflow:auto;overscroll-behavior-x:contain;scrollbar-color:var(--edge) transparent}
+.fit .gantt{overflow:visible}
+.fit .axis{top:var(--bar)}
+.large .gantt{max-height:70vh}
+.bar,.name{scroll-margin-top:32px}
+.bar{scroll-margin-left:calc(var(--label) + 8px)}
+.inner{padding-right:24px}
+/* narrow and enlarged: scrolls sideways, faded at the right edge */
+@media (max-width:959px){
+ .large .inner{min-width:calc(var(--label) + var(--hours)*44px);padding-right:44px}
+ .large .gantt{mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+}
+.axis{position:sticky;top:0;z-index:4;display:flex;height:24px;background:var(--sheet);border-bottom:1px solid var(--line);line-height:23px;color:var(--ink-2);font-size:11px}
+.corner{position:sticky;left:0;z-index:1;flex:none;width:calc(var(--label) - 7px);margin-right:7px;background:var(--sheet);padding-left:4px;white-space:nowrap}
+.hours{position:relative;flex:1}
+.hours span{position:absolute;transform:translateX(-50%)}
+.at{position:absolute;z-index:2;transform:translateX(-50%);padding:0 6px;border-radius:4px;background:var(--ink);color:var(--sheet);font-style:normal;font-weight:600;font-size:11px}
+.rows{position:relative;padding:4px 0 10px;cursor:pointer}
+.cross{position:absolute;z-index:3;top:0;bottom:0;width:1px;background:var(--ink);pointer-events:none}
+.row{display:flex;height:var(--row)}
+.name{position:sticky;left:0;z-index:2;flex:none;width:var(--label);height:var(--row);padding:0 8px 0 0;background:var(--sheet);color:var(--ink-2);font-weight:500;line-height:1;display:flex;align-items:center;justify-content:flex-end;gap:4px;white-space:nowrap;font-size:11px}
+/* thin rows: number every tenth, and mark drivers over a limit with a tick */
+.thin .name{background:none;pointer-events:none}
+.thin .name span{display:none}
+.thin .name.tenth span,.thin .name.own span{display:block}
+.thin .name .warn{display:none}
+.thin .name.flagged::after{content:"";position:absolute;right:2px;width:4px;height:max(1.5px,calc(var(--row) - 1.5px));background:var(--ink)}
+.name:focus-visible{outline-offset:-2px}
+.track{position:relative;flex:1;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:calc(100%/var(--hours)) 100%}
+.row.hit .track{background-color:var(--pick)}
+.bar{position:absolute;top:calc(var(--gap)/2);height:calc(var(--row) - var(--gap));border-radius:min(3px,calc(var(--row)/4));background:var(--fill);color:var(--on-route);font-weight:500;line-height:calc(var(--row) - var(--gap));text-align:center;container-type:inline-size;transition:opacity .15s;font-size:11px}
+.bar i{display:none;font-style:normal;pointer-events:none;width:max-content;margin:auto;padding:0 4px;background:var(--fill)}
+.row:not(.thin .row) .bar i{height:100%}
+@container (min-width:22px){.bar i{display:block}}
+@container (max-width:32px){.bar i.long{display:none}}
+.thin .bar i{display:none}
+.bar:focus-visible{outline:2px solid var(--ink);outline-offset:1px;z-index:3}
+.focus .bar:not(.on):not(:focus-visible){opacity:.2}
+/* thicker bars for the selected bus or driver */
+.solo .thin .bar.on{z-index:2;top:50%;height:max(10px,calc(var(--row) - var(--gap)));transform:translateY(-50%);border-radius:2px}
+.name.on{color:var(--ink);font-weight:700}
+.name.own{color:var(--ink);font-weight:700;z-index:3}
+.solo .name.own span{padding:3px 6px;margin-right:-6px;border-radius:4px;background:var(--ink);color:var(--ground);box-shadow:0 0 0 4px var(--sheet)}
+
+/* details of the selection */
+.dock{position:fixed;inset:auto 0 0;z-index:10;max-height:min(50dvh,420px);overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--edge) transparent;padding:0 var(--pad) calc(14px + env(safe-area-inset-bottom));background:var(--sheet);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -12px 32px var(--shade)}
+.dock-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:12px 0 8px;background:var(--sheet)}
+@media (max-height:480px){.dock{position:static;max-height:none}.dock-head{position:static}}
+.dock h3{font-size:17px}
+.dock h3:focus{outline:none}
+.dock p{font-size:13px;color:var(--ink-2);text-wrap:balance}
+.dock p.flag{display:flex;align-items:center;gap:6px;color:var(--ink);font-weight:500}
+.acts{display:flex;gap:6px;margin-left:auto}
+.act{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:32px;height:32px;padding:0 10px;border:1px solid var(--lift);border-radius:8px;background:var(--wash);font-size:13px}
+.act:hover{background:var(--lift)}
+.act:disabled{opacity:.4;cursor:default;background:var(--wash)}
+.act svg,.link svg,.lang svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.link svg{width:12px;height:12px;margin:0 -3px 0 3px;vertical-align:-1px;stroke:var(--accent)}
+.link:hover svg{stroke:currentColor}
+.export{order:2;font-weight:500}
+.tools:has(.zoom[hidden]) .export{margin-left:auto}
+.plate[aria-pressed=true]::after{content:"×";font-size:16px;line-height:1;color:var(--accent)}
+#rule-label{padding:0 0 8px;font-size:12px}
+.roll{display:flex;margin-top:2px;overflow-x:auto;scrollbar-color:var(--edge) transparent;padding-bottom:4px}
+.roll li{display:flex;flex:none}
+.blind{position:relative;display:grid;grid-template-columns:auto auto;align-content:end;align-items:center;gap:2px 10px;min-width:196px;min-height:0;padding:12px 14px;border-radius:10px;background:var(--wash);font-weight:500}
+.blind b{grid-row:auto;font-size:13px;font-weight:600;line-height:20px;padding:0 8px;border-radius:5px;background:var(--fill);color:var(--on-route);justify-self:start}
+.blind .when{font-weight:600;line-height:1.2;white-space:nowrap;font-size:14px}
+.blind .stops{line-height:1.2;white-space:nowrap;grid-column:1/-1;font-size:13px;color:var(--ink-2);margin-top:5px}
+.blind .load{grid-column:1/-1;line-height:1.2;white-space:nowrap;font-size:12px;color:var(--ink-2);margin-top:1px}
+.blind .link{grid-column:1/-1;justify-self:start;margin-top:6px}
+.wait{display:grid;place-content:center;width:66px;text-align:center;font-size:13px;line-height:1.3;color:var(--ink-2)}
+.wait b{display:block;font-weight:600;font-size:14px;color:var(--ink)}
+.link{min-height:28px;padding:0 10px;border:1px solid var(--lift);border-radius:7px;background:var(--sheet);font-size:13px;font-weight:500;white-space:nowrap}
+.link:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;max-height:132px;overflow:auto}
+
+#tip{position:fixed;left:0;top:0;pointer-events:none;background:var(--ink);color:var(--sheet);padding:7px 11px;border-radius:6px;font-size:14px;white-space:pre;z-index:20}
+
+@media (max-width:1099px){.levels{flex-basis:100%;margin-left:0}h1{flex:1}}
+@media (max-width:1000px){
+ col.rule{width:16%}col.num{width:14.5%}col.chk{width:12.25%}.fig{gap:6px}.tag{width:auto}}
+@media (max-width:860px){
+ thead th,tbody th,tbody td{padding-left:8px;padding-right:8px}
+}
+@media (max-width:820px){
+ .levels{display:block}
+ .levels .cap{display:block;margin-bottom:6px;font-size:13px}
+ .levels label{flex:1;flex-direction:column;align-items:center;gap:0;padding:5px 4px}
+ h1{font-size:17px}
+ h2{font-size:24px;margin-top:14px}
+ .rules{padding-top:8px}
+ table,tbody{display:block}
+ colgroup{display:none}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:6px;padding:8px 10px}
+ tbody tr.now{border-radius:8px}
+ tbody tr+tr{margin-top:2px}
+ tbody tr:hover{background:var(--wash)}
+ tbody tr.now{background:var(--pick)}
+ tbody tr>*{height:auto;padding:0;background:none!important}
+ tbody td{grid-column:span 2}
+ tbody th{grid-column:span 3;min-height:28px;display:flex;align-items:center}
+ tbody td.drv{grid-column:span 3;display:flex;align-items:center}
+ .unit{display:inline;font-size:13px;font-weight:500;margin-right:4px;color:var(--ink-2)}
+ .fig{display:block}
+ .fig b{min-width:0}
+ .fig .unit{margin:0 0 0 .25em}
+ .tag{display:block;width:auto}
+ .rules .note{padding:10px 0 2px}
+ tbody td.chk{grid-column:span 3;margin-top:8px}
+ .chk .count{width:100%;justify-content:flex-start;gap:5px;padding:0 6px;text-align:left}
+ .chk .brief{display:inline;font-size:11.5px;font-weight:400;line-height:1.2}
+ .single tbody th{grid-column:1/-1}
+ .zoom{margin-left:0}
+ .hint{flex-basis:100%}
+ .export{margin-left:auto}
+ main{padding-top:14px}
+ .fit .hours span:not(:nth-child(3n+1)){display:none}
+ .dock-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding-top:10px}
+ .dock-head .acts{grid-area:1/2}
+ .dock-head p{grid-column:1/-1}
+ .dock h3{font-size:20px;text-wrap:balance}
+ .blind{min-width:198px;min-height:118px}
+}
+/* wide: sticky top bar */
+@media (min-width:1100px) and (min-height:481px){
+ :root{--bar:58px}
+ .side,.top{display:contents}
+ .bar-top{position:sticky;top:0;z-index:9;height:var(--bar);padding:0 var(--pad);flex-wrap:nowrap;gap:20px;background:var(--sheet);border-bottom:1px solid var(--line)}
+}
+@media (min-width:1100px){
+ .lang{order:1}
+ h2{margin:0;padding:16px var(--pad) 6px;background:var(--sheet);font-size:22px}
+ .rules{position:relative;padding-bottom:16px}
+ .rules .note{position:absolute;top:6px;right:var(--pad);padding:0;font-size:12px}
+ main{padding-top:14px}
+}
+@media (min-width:1100px) and (max-width:1279px){.levels .cap{display:none}tbody th,tbody td{height:37px}}
+/* rules as four cards in a row */
+@media (min-width:1280px){
+ table{display:block}
+ tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ colgroup{display:none}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:6px;padding:12px;border:1px solid var(--lift);border-radius:12px;transition:background-color .15s,border-color .15s}
+ tbody tr:hover{background:color-mix(in srgb,var(--wash) 45%,transparent);border-color:var(--edge)}
+ tbody tr.now{background:var(--pick);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+ tbody tr>*{height:auto;padding:0;background:none!important}
+ tbody th,tbody td.drv{grid-column:span 3;font-size:14px}
+ tbody td{grid-column:span 2}
+ .choose{gap:8px}
+ .unit{display:inline;margin-right:5px;font-size:12px;font-weight:400;color:var(--ink-2)}
+ .fig{display:block;margin-top:6px}
+ .fig b{min-width:0;font-size:18px;font-weight:600}
+ .fig .unit{margin:0 0 0 4px}
+ .tag{display:block;width:auto}
+ tbody td.chk{grid-column:span 3;margin-top:8px}
+ .chk .count{width:100%;justify-content:flex-start;gap:5px;padding:0 6px;text-align:left}
+ .chk .brief{display:inline;font-size:11.5px;font-weight:400;line-height:1.2}
+ .single tbody th{grid-column:1/-1}
+}
+/* console: the page fits the window, only the charts and details scroll */
+.idle{display:none}
+@media (min-width:1280px) and (min-height:640px){
+ :root{--bar:0px;--pad:24px}
+ body,body.docked{height:100dvh;overflow:hidden;display:grid;grid-template:54px auto auto minmax(0,1fr)/minmax(0,1fr) 336px;padding:0}
+ .bar-top,h2,.rules{grid-column:1/-1}
+ .bar-top{position:static;height:auto;background:none}
+ h2{padding:10px var(--pad) 8px;background:none;font-size:19px}
+ .rules{padding:0 var(--pad) 12px;background:none;border:0}
+ .rules .note,main>.note,.hint{display:none}
+ #rule-label{position:absolute;right:var(--pad);top:-27px;padding:0}
+ tbody{gap:10px}
+ tbody tr{padding:9px 12px;background:var(--sheet)}
+ .fig{margin-top:3px}.fig b{font-size:17px}
+ tbody td.chk{margin-top:5px}
+ .chk .count{min-height:26px}
+ main{grid-area:4/1;min-height:0;display:flex;flex-direction:column;padding:0 12px 16px var(--pad)}
+ .tools{margin-bottom:10px}
+ .charts{flex:1;min-height:0;grid-template:minmax(0,5fr) minmax(0,7fr)/minmax(0,1fr);gap:10px}
+ .charts .panel{grid-row:auto;display:flex;flex-direction:column;min-height:0}
+ .panel header{padding:8px 14px 2px}
+ .fit .gantt,.large .gantt{flex:1;min-height:0;max-height:none;overflow:auto;mask-image:linear-gradient(#000 calc(100% - 12px),transparent)}
+ .fit .rows,.large .rows{padding-bottom:14px}
+ .dock,.idle{grid-area:4/2;min-height:0;margin:0 var(--pad) 16px 0;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
+ .dock{position:relative;inset:auto;z-index:auto;max-height:none;padding:0 16px 16px;box-shadow:none}
+ .dock[hidden]+.idle{display:flex;flex-direction:column;gap:12px;padding:20px 18px;color:var(--ink-2);font-size:13px;line-height:1.6}
+ .idle :first-child{font-size:16px;font-weight:600;color:var(--ink)}
+ .idle :nth-child(2){margin-top:auto}
+ .dock-head{gap:6px 12px;padding:14px 0 12px}
+ .dock-head p{flex-basis:100%}
+ .acts{order:3;flex-basis:100%;margin:4px 0 0}
+ .act.clear,.act[data-step]{flex:1}
+ .roll{flex-direction:column;overflow:visible;padding:0}
+ .roll li{flex-direction:column}
+ .blind{min-width:0}
+ .blind .when{justify-self:end}
+ .wait{display:block;width:auto;margin-left:20px;padding:7px 0 7px 14px;border-left:2px solid var(--lift);text-align:left}
+ .wait b{display:inline;margin-right:4px}
+ .chips{max-height:none}
+}
+@media (max-width:480px){.act[data-step] span,#theme span{display:none}#theme{justify-content:center}.bar-top{column-gap:10px}}
+@media (max-width:374px){tbody th,tbody th .choose,tbody td.drv{font-size:13px}tbody th .choose{gap:6px}tbody th .unit,tbody td.drv .unit{font-size:12px;margin-right:2px}}
+@media (pointer:coarse){
+ .act,.lang{min-width:44px;height:44px}
+ .link{min-height:36px}
+ .blind{min-height:134px}
+ .plate{height:44px}
+ .zoom .seg label{padding-block:10px}
+ button.count{position:relative;min-height:32px}
+ button.count::after{content:"";position:absolute;inset:-6px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (forced-colors:active){
+ .bar,.plate,.blind{forced-color-adjust:none}
+ .key i,.thin .name.flagged::after{forced-color-adjust:none;background:CanvasText!important}
+ .seg label:has(:checked),.count[aria-pressed=true],.now .choose input,.name.own span{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important}
+ .seg label:has(:focus-visible){outline:3px solid CanvasText;outline-offset:-5px}
+ .seg label:has(:checked):has(:focus-visible){outline-color:HighlightText}
+ .plate[aria-pressed=true]{outline:3px solid Highlight;outline-offset:2px}
+ .bar:focus-visible,.plate:focus-visible,.plate[aria-pressed=true]:focus-visible{outline:3px solid CanvasText}
+ .dock{border-top:2px solid CanvasText}
+}
+</style>
+</head>
+<body>
+<div class="side">
+<header class="top">
+  <div class="bar-top">
+    <h1 data-t="h1"></h1>
+    <button type="button" class="lang" id="theme"></button>
+    <a class="lang" id="lang-link"></a>
+    <div class="levels" role="radiogroup" aria-labelledby="level-label"><span class="cap" id="level-label" data-t="levelLabel"></span><div class="seg" id="level"></div></div>
+  </div>
+  <h2 id="answer"></h2>
+</header>
+<section class="rules"><p class="cap" id="rule-label" data-t="tableLabel"></p><div id="compare"></div><p class="note" id="note"></p></section>
+</div>
+<main>
+  <div class="tools">
+    <div class="plates"><span class="cap" id="route-label" data-t="legend"></span><div class="plates" id="legend" role="group" aria-labelledby="route-label"></div></div>
+    <span class="cap hint" data-t="empty"></span><span class="cap keys" data-t="keys" aria-hidden="true"></span>
+    <button type="button" class="act export" id="export"></button>
+    <div class="zoom" id="zoom" role="radiogroup" aria-labelledby="zoom-label"><span class="cap" id="zoom-label" data-t="zoomLabel"></span><div class="seg"></div></div>
+  </div>
+  <div class="charts" id="charts">
+    <section class="panel"><header><h3 data-t="vehiclesTitle"></h3><p id="n-vehicles"></p></header><div class="gantt" id="vehicles" role="group"></div></section>
+    <section class="panel"><header><h3 data-t="driversTitle"></h3><p id="n-drivers"></p><p class="key" id="key"></p></header><div class="gantt" id="drivers" role="group"></div></section>
+  </div>
+  <p class="note" data-t="about"></p>
+</main>
+<section class="dock" id="detail" hidden></section>
+<aside class="idle"><p data-t="empty"></p><p data-t="about"></p><p data-t="note"></p></aside>
+<div id="tip" hidden></div>
+<p class="sr" id="live" aria-live="polite"></p>
+<script>
+const DATA = /*DATA*/null;
+const LANG = /*LANG*/'zh';
+const TEXT = {
+  zh:{lang:'zh-Hant', title:'電動公車排程結果', other:'English', otherHref:'index_en.html', sep:'；',
+    h1:'電動公車車輛排程與司機排班',
+    toDark:'深色', toLight:'淺色', toTheme:t=>`切換成${t}`,
+    exportLabel:'匯出 Excel', exported:f=>`已匯出 ${f}`,
+    sheets:['規則比較','車輛排程','司機排班','司機工時'], yes:'是',
+    sheetCols:[['班次規模','車輛路線','司機路線','車數','司機數','公里（含空車）','司機從出場到回場超過 9 小時（位）','司機連續工作超過 4 小時，中間沒有 30 分鐘以上的空檔（位）','目前選擇'],
+      ['車','順序','路線','出發','抵達','起點','終點','司機'],
+      ['司機','順序','路線','開始','結束','起點','終點','車','班數','含空車行駛'],
+      ['司機','第一段工作開始','最後一段工作結束','出場到回場','超過 9 小時','連續工作超過 4 小時']],
+    levelLabel:'選擇班次規模', trips:n=>`${n} 班`, single:'只有一條路線，不用選',
+    answer:(b,d,k)=>`四種路線規則的結果，最多差 ${b} 台車、${d} 位司機、${k} 公里`,
+    answerSingle:(b,d,k,l)=>`${l} 路的一天：${b} 台車、${d} 位司機、${k} 公里`,
+    note:'演算法不保證找到最好的排程。',
+    about:'青島公車一天的班次。工時檢查是排完後另外算的，和排班程式用的規則不同。',
+    tableLabel:'選擇路線規則（點一下切換）',
+    cols:['車輛路線','司機路線','車數','司機數','公里（含空車）','位司機從出場到回場超過 9 小時','位司機連續工作超過 4 小時，中間沒有 30 分鐘以上的空檔'], short:{free:'可跨路線', fixed:'只開一條'},
+    heads:['司機從出場到回場超過 9 小時','司機連續工作超過 4 小時，中間沒有 30 分鐘以上的空檔'],
+    brief:['超過 9 小時','連續超過 4 小時'],
+    units:['車','司機','台車','位司機','公里'],
+    modeText:{vehicle:{free:'車可以跨路線開', fixed:'每台車只開一條路線'}, driver:{free:'司機可以跨路線開', fixed:'每位司機只開一條路線'}},
+    vehiclesTitle:'車輛排程', driversTitle:'司機排班', count:{bus:n=>`${n} 台車`, driver:n=>`${n} 位司機`},
+    legend:'標示路線', keys:'方向鍵移動，Enter 固定，Esc 關閉',
+    zoomLabel:'顯示', zoom:{fit:'全覽', large:'放大'}, key:'超過其中一項工時檢查', empties:'含空車行駛', list:'班次與空檔', opened:'明細在頁面最後',
+    live:(b,d,k)=>`${b} 台車，${d} 位司機，${k} 公里`,
+    route:l=>`${l} 路`, bus:k=>`車 ${k}`, driver:k=>`司機 ${k}`,
+    empty:'點圖上任一格看明細', span:(h,m)=>`出場到回場 ${h} 小時 ${m} 分`,
+    over:'從出場到回場超過 9 小時', overTag:'（超過 9 小時）', best:'最少', rest:'連續工作超過 4 小時，中間沒有 30 分鐘以上的空檔',
+    gap:n=>`<b>${n}</b>分空檔`, prev:{bus:'上一台',driver:'上一位'}, next:{bus:'下一台',driver:'下一位'}, clear:'關閉'},
+  en:{lang:'en', title:'Electric bus scheduling results', other:'中文', otherHref:'index.html', sep:'; ',
+    h1:'Electric bus vehicle and crew scheduling',
+    toDark:'Dark', toLight:'Light', toTheme:t=>`Switch to ${t.toLowerCase()} colours`,
+    exportLabel:'Export to Excel', exported:f=>`Exported ${f}`,
+    sheets:['Rules','Vehicles','Drivers','Driver hours'], yes:'Yes',
+    sheetCols:[['Instance size','Bus route','Driver route','Buses','Drivers','Km (incl. empty)','Drivers over 9 h from leaving the depot to returning','Drivers working over 4 h without a gap of 30 min or more','Selected'],
+      ['Bus','No.','Route','Departs','Arrives','From','To','Driver'],
+      ['Driver','No.','Route','Start','End','From','To','Bus','Trips','Incl. empty driving'],
+      ['Driver','First work starts','Last work ends','Depot to depot','Over 9 h','Over 4 h without a break']],
+    levelLabel:'Choose an instance size', trips:n=>`${n} ${n===1?'trip':'trips'}`, single:'Only one route, nothing to choose',
+    answer:(b,d,k)=>`Across the four route rules, these schedules differ by up to ${b} buses, ${d} drivers and ${k} km`,
+    answerSingle:(b,d,k,l)=>`Route ${l} for one day: ${b} buses, ${d} drivers, ${k} km`,
+    note:'The algorithms do not guarantee the best schedule.',
+    about:'One day of bus trips in Qingdao. The working-hour checks were calculated afterwards; the scheduler used different rules.',
+    tableLabel:'Choose a route rule (click to switch)',
+    cols:['Bus route','Driver route','Buses','Drivers','Km (incl. empty)','drivers over 9 h from leaving the depot to returning','drivers working over 4 h without a gap of 30 min or more'], short:{free:'May switch', fixed:'One route'},
+    heads:['Drivers over 9 h from leaving the depot to returning','Drivers working over 4 h without a gap of 30 min or more'],
+    brief:['over 9 h','over 4 h straight'],
+    units:['Bus','Driver','buses','drivers','km'],
+    modeText:{vehicle:{free:'Buses may switch routes', fixed:'Each bus stays on one route'}, driver:{free:'drivers may switch routes', fixed:'each driver stays on one route'}},
+    vehiclesTitle:'Vehicle schedule', driversTitle:'Driver schedule', count:{bus:n=>`${n} ${n===1?'bus':'buses'}`, driver:n=>`${n} ${n===1?'driver':'drivers'}`},
+    legend:'Highlight route', keys:'Arrow keys to move, Enter to keep, Esc to close',
+    zoomLabel:'View', zoom:{fit:'Overview', large:'Enlarged'}, key:'Over 9 h / 4 h', empties:'incl. empty driving', list:'Trips and gaps', opened:'details at the end of the page',
+    live:(b,d,k)=>`${b} buses, ${d} drivers, ${k} km`,
+    route:l=>`Route ${l}`, bus:k=>`Bus ${k}`, driver:k=>`Driver ${k}`,
+    empty:'Click any bar for details', span:(h,m)=>`${h} h ${m} min from depot to depot`,
+    over:'Over 9 h from leaving the depot to returning', overTag:' (over 9 h)', best:'lowest', rest:'Working over 4 h without a gap of 30 min or more',
+    gap:n=>`<b>${n}</b>min gap`, prev:{bus:'Previous',driver:'Previous'}, next:{bus:'Next',driver:'Next'}, clear:'Close'},
+}[LANG];
+
+const MAX_SPAN = 540;
+const MODES = ['free','fixed'];
+const RULES = MODES.flatMap(v=>MODES.map(d=>[v,d]));
+const KINDS = {vehicles:'bus', drivers:'driver'};
+const MIN_ROW = 4;
+const CHART_H = 560;      // target chart height in the overview
+const WARN = '<svg class="warn" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15.5 14.5H.5zM7.2 6v4.2h1.6V6zm0 5.2v1.6h1.6v-1.6z" fill-rule="evenodd"/></svg>';
+const icon = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+const state = {level:'400', vehicle:'free', driver:'free'};
+let zoom = 'fit';
+const $ = id => document.getElementById(id);
+const hm = t => String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+const num = x => Math.round(x).toLocaleString('en-US');
+const mode = (l,v,d) => DATA.levels[l].modes[v+'_'+d];
+const current = () => mode(state.level,state.vehicle,state.driver);
+const routesOf = l => [...new Set(DATA.levels[l].trips.map(t=>t[4]))].sort();
+const isSingle = l => routesOf(l).length===1;
+const paint = i => `--fill:var(--r${i});--on-route:var(--on${i})`;
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), beside = matchMedia('(min-width:960px)'), desk = matchMedia('(min-width:1280px) and (min-height:640px)');
+let focus = null, pinned = false;   // {kind:'bus'|'driver'|'route', id} or {kind:'over'|'rest'}
+let marks = [], names = [];         // bars and row labels, filled by gantt()
+let time = [0,60];                  // time axis, in minutes
+let driverOfTrip = {};
+let opener = null, returning = false;   // opener: what the details were opened from
+
+// the view is kept in the address, e.g. #400/free/fixed
+function readHash(){
+  const [l,v,d] = location.hash.slice(1).split('/');
+  if(Object.hasOwn(DATA.levels,l)) state.level=l;
+  if(MODES.includes(v)) state.vehicle=v;
+  if(MODES.includes(d)) state.driver=d;
+}
+function writeHash(){
+  const h = `#${state.level}/${state.vehicle}/${state.driver}`;
+  if(location.hash!==h) history.replaceState(null,'',h);
+  $('lang-link').href = TEXT.otherHref + h;
+}
+function change(next){ Object.assign(state,next); focus=null; pinned=false; render(); }
+
+// roll a number over to its new value
+function roll(el,text,order=0){
+  const before=el.dataset.v;
+  if(before===text) return;
+  el.dataset.v=text;
+  el.innerHTML=`<span>${text}</span>`;
+  if(before===undefined || calm.matches) return;
+  const out=document.createElement('span');
+  out.className='out'; out.textContent=before; out.setAttribute('aria-hidden','true');
+  el.append(out);
+  const how={duration:420,delay:order*28,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'};
+  el.firstChild.animate([{transform:'translateY(105%)'},{transform:'none'}],how);
+  out.animate([{transform:'none'},{transform:'translateY(-105%)'}],{...how,fill:'both'}).onfinish=()=>out.remove();
+}
+
+// built once, so keyboard focus survives updates
+function buildControls(){
+  $('level').innerHTML=Object.keys(DATA.levels).map(l=>
+    `<label><input type="radio" name="level" value="${l}" aria-label="${l}, ${TEXT.trips(DATA.levels[l].trips.length)}"><b>${l}</b><span>${TEXT.trips(DATA.levels[l].trips.length)}</span></label>`).join('');
+  $('level').onchange=e=>change({level:e.target.value});
+  $('zoom').lastElementChild.innerHTML=Object.keys(TEXT.zoom).map(z=>
+    `<label><input type="radio" name="zoom" value="${z}"${z===zoom?' checked':''}>${TEXT.zoom[z]}</label>`).join('');
+  $('zoom').onchange=e=>{ zoom=e.target.value; redraw(); };
+  beside.onchange=desk.onchange=redraw;
+  let wait;
+  addEventListener('resize',()=>{ clearTimeout(wait); if(desk.matches) wait=setTimeout(redraw,150); });
+  $('key').innerHTML=`${WARN}<i></i>${TEXT.key}`;
+  const unit=i=>`<span class="unit">${TEXT.units[i]}</span>`;
+  $('compare').innerHTML=`<table role="table" aria-label="${TEXT.tableLabel}"><colgroup><col class="rule"><col class="rule"><col class="num"><col class="num"><col class="num"><col class="chk"><col class="chk"></colgroup><thead role="rowgroup"><tr role="row">${
+    [...TEXT.cols.slice(0,5),...TEXT.heads].map(t=>`<th scope="col" role="columnheader">${t}</th>`).join('')}</tr></thead><tbody role="rowgroup">${
+    RULES.map(([v,d])=>{
+      const what=`${TEXT.short[v]}${LANG==='zh'?'、':' / '}${TEXT.short[d]}${LANG==='zh'?'：':': '}`+TEXT.modeText.vehicle[v]+TEXT.sep+TEXT.modeText.driver[d];
+      return `<tr role="row" data-v="${v}" data-d="${d}"><th scope="row" role="rowheader"><label class="choose"><input type="radio" name="rule" aria-label="${what}"><span class="veh"></span></label></th><td class="drv" role="cell"><span>${unit(1)}${TEXT.short[d]}</span></td>${
+        PICK.map((_,i)=>`<td role="cell"><div class="fig"><b><span class="roll-num"></span></b>${unit(i+2)}<span class="tag"></span></div></td>`).join('')}${
+        CHECKS.map((c,i)=>`<td class="chk" role="cell"><button type="button" class="count" data-check="${c}" aria-pressed="false"><span class="roll-num"></span><span class="brief" aria-hidden="true">${TEXT.brief[i]}</span></button></td>`).join('')}</tr>`;
+    }).join('')}</tbody></table>`;
+}
+
+const PICK = [s=>s.vehicle.vehicles, s=>s.driver.duties, s=>s.vehicle.km];
+const CHECKS = ['over','rest'];
+const CHECK_KEY = {over:'over_span', rest:'over4h'};
+
+function ruleTable(){
+  const all=RULES.map(([v,d])=>mode(state.level,v,d).summary), single=isSingle(state.level);
+  const min=PICK.map(p=>Math.min(...all.map(p))), max=PICK.map(p=>Math.max(...all.map(p)));
+  const diff=PICK.map((_,i)=>num(Math.round(max[i])-Math.round(min[i])));
+  const say = single ? TEXT.answerSingle(...PICK.map(p=>num(p(all[0]))),DATA.lines[routesOf(state.level)[0]]) : TEXT.answer(...diff);
+  $('answer').textContent = LANG==='zh' ? say.replaceAll(' ','\u00a0') : say.replace(/(\d) /g,'$1\u00a0');     // keep numbers and units on one line
+  $('note').textContent=TEXT.note;
+  $('note').hidden=$('rule-label').hidden=single;
+  $('compare').classList.toggle('single',single);
+  $('compare').querySelectorAll('tbody tr').forEach((tr,r)=>{
+    const [v,d]=RULES[r], s=all[r], now=v===state.vehicle&&d===state.driver;
+    tr.classList.toggle('now',now);
+    const radio=tr.querySelector('input');
+    radio.checked=now;
+    radio.dataset.name??=radio.getAttribute('aria-label');
+    radio.setAttribute('aria-label',single?TEXT.single:radio.dataset.name);
+    tr.querySelector('th').colSpan=single?2:1;
+    tr.querySelector('.veh').innerHTML=single?TEXT.single:`<span class="unit">${TEXT.units[0]}</span>${TEXT.short[v]}`;
+    tr.querySelectorAll('.fig').forEach((f,i)=>{
+      const x=PICK[i](s), best=!single && Math.round(x)===Math.round(min[i]) && min[i]<max[i];
+      roll(f.querySelector('.roll-num'),num(x),r+i);
+      f.classList.toggle('best',best);
+      f.querySelector('.tag').textContent=best?TEXT.best:single||min[i]===max[i]?'':'+'+num(Math.round(x)-Math.round(min[i]));
+    });
+    tr.querySelectorAll('.count').forEach((b,i)=>{
+      const n=s.driver[CHECK_KEY[CHECKS[i]]];
+      b.disabled=!n;
+      b.setAttribute('aria-label',`${n} ${TEXT.cols[5+i]}`);
+      roll(b.firstChild,String(n),r+3+i);
+    });
+  });
+}
+
+// row height that shows every row: fills the panel in the console, else aims for CHART_H
+function rowHeight(id,n){
+  const m=current();
+  const tall=desk.matches?$(id).clientHeight-42:beside.matches?Math.max(CHART_H,MIN_ROW*Math.max(m.blocks.length,m.duties.length)):CHART_H;
+  return Math.min(24,Math.max(MIN_ROW,Math.floor(tall/n)));
+}
+function gantt(id, rows, warned){
+  const kind=KINDS[id], box=$(id), [t0,t1]=time, pct=t=>(t-t0)/(t1-t0)*100;
+  const fit=rowHeight(id,rows.length), h=zoom==='fit'?fit:24, thin=h<15;
+  let axis='', body='';
+  for(let t=t0;t<=t1;t+=60) axis+=`<span style="left:${pct(t)}%">${t/60}</span>`;
+  rows.forEach((row,i)=>{
+    const flagged=warned&&warned(i);
+    body+=`<div class="row"><button type="button" class="name${flagged?' flagged':''}${i===0||i%10===9?' tenth':''}" tabindex="-1" aria-pressed="false" aria-label="${TEXT[kind](i+1)}${flagged?TEXT.sep+flagged:''}">${flagged?WARN:''}<span>${i+1}</span></button><div class="track">`
+      +row.map(b=>`<button type="button" class="bar" tabindex="-1" aria-pressed="false" aria-label="${b.tip}${flagged?TEXT.sep+flagged:''}" style="left:calc(${pct(b.start)}% + .5px);width:max(3px,calc(${pct(b.end)-pct(b.start)}% - 1px));${paint(b.line)}"><i${DATA.lines[b.line].length>2?' class="long"':''}>${DATA.lines[b.line]}</i></button>`).join('')
+      +'</div></div>';
+  });
+  box.classList.toggle('thin',thin);
+  box.innerHTML=`<div class="inner" style="--hours:${(t1-t0)/60};--row:${h}px;--gap:${h>=10?4:1}px"><div class="axis" aria-hidden="true"><span class="corner">${TEXT.units[kind==='bus'?0:1]}</span><div class="hours">${axis}<em class="at" hidden></em></div></div><div class="rows">${body}<div class="cross" hidden></div></div></div>`;
+  box.scrollTop=0;
+  const flat=rows.flatMap((row,i)=>row.map(b=>({...b,row:i+1})));
+  box.querySelectorAll('.bar').forEach((el,i)=>{ el.mark={...flat[i],kind,el}; marks.push(el.mark); });
+  box.querySelectorAll('.name').forEach((el,i)=>{ el.mark={kind,row:i+1,el}; names.push(el.mark); });
+  box.querySelector('.bar').tabIndex=0;     // one tab stop per chart, arrow keys move inside
+}
+
+const isOver = c => c[0]>MAX_SPAN, isRest = c => !!c[1];
+const checked = kind => current().checks.flatMap((c,k)=>(kind==='over'?isOver(c):isRest(c))?[k+1]:[]);
+const same = (a,b) => a && b && a.kind===b.kind && a.id===b.id;
+const isOne = f => !!f && (f.kind==='bus'||f.kind==='driver');
+
+// highlight the selection in both charts
+function applyFocus(scroll){
+  const box=$('charts');
+  box.classList.toggle('focus',!!focus);
+  box.classList.toggle('solo',isOne(focus));
+  document.querySelectorAll('.count').forEach(b=>b.setAttribute('aria-pressed',!!focus && focus.kind===b.dataset.check && !!b.closest('.now')));
+  for(const b of $('legend').children) b.setAttribute('aria-pressed',!!focus && focus.kind==='route' && focus.id===+b.dataset.id);
+  const drivers = !focus||focus.kind==='bus'||focus.kind==='route' ? null : new Set(focus.kind==='driver'?[focus.id]:checked(focus.kind));
+  const lit={bus:new Set(), driver:new Set()}, first={};
+  for(const m of marks){
+    const on = !!focus && (drivers ? drivers.has(m.driver) : focus.kind==='route' ? m.line===focus.id : m.bus===focus.id);
+    m.el.classList.toggle('on',on);
+    if(on){ lit[m.kind].add(m.row); first[m.kind] ??= m.el; }
+  }
+  for(const n of names){
+    n.el.classList.toggle('on',lit[n.kind].has(n.row));
+    const own=isOne(focus) && n.kind===focus.kind && n.row===focus.id;
+    n.el.classList.toggle('own',own);
+    const row=n.el.parentNode, held=own&&pinned;
+    row.classList.toggle('hit',own);
+    if((n.el.getAttribute('aria-pressed')==='true')!==held) for(const el of row.querySelectorAll('button')) el.setAttribute('aria-pressed',held);
+  }
+  detail();
+  if(scroll && focus) reveal(first);
+}
+let jump=false;     // no smooth scrolling while stepping through rows
+// scroll to the highlighted bars if they are out of view
+function reveal(first){
+  const on=marks.filter(m=>m.el.classList.contains('on')), box0=$('vehicles');
+  if(!on.length) return;
+  const behavior=jump||calm.matches?'instant':'smooth', label=names[0].el.offsetWidth;
+  const view=box0.getBoundingClientRect(), rects=on.map(m=>m.el.getBoundingClientRect());
+  if(!rects.some(r=>r.right>view.left+label && r.left<view.right)){
+    const x=box0.scrollLeft+Math.min(...rects.map(r=>r.left))-view.left-label-16;
+    for(const id in KINDS) $(id).scrollLeft=x;
+  }
+  const own=$('charts').querySelector('.row.hit'), shift={};
+  for(const id in KINDS){
+    const box=$(id), kind=KINDS[id], mine=own&&box.contains(own);
+    const rows=mine?[own]:[...new Set(on.filter(m=>m.kind===kind).map(m=>m.el.closest('.row')))];
+    const top=row=>row.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop;
+    if(!rows.length || rows.some(r=>top(r)>=box.scrollTop+24 && top(r)+r.offsetHeight<=box.scrollTop+box.clientHeight)) continue;
+    const before=box.scrollTop, to=Math.max(0,Math.min(box.scrollHeight-box.clientHeight,top(rows[0])-box.clientHeight/3));
+    shift[id]=to-before;
+    box.scrollTo({top:to,behavior});
+  }
+  if(!own || !pinned) return;
+  const id=own.closest('.gantt').id, r=own.getBoundingClientRect(), y=r.top-(shift[id]||0);
+  const floor=innerHeight-dockHeight(), bar=document.querySelector('.bar-top'), ceil=36+(getComputedStyle(bar).position==='sticky'?bar.offsetHeight:0);
+  const near=on.filter(m=>m.kind!==focus.kind).map(m=>{ const b=m.el.closest('.row').getBoundingClientRect(), d=shift[m.el.closest('.gantt').id]||0; return [b.top-d,b.bottom-d]; });
+  const top=Math.min(y,...near.map(n=>n[0])), end=Math.max(y+r.height,...near.map(n=>n[1]));
+  if(end-top<=floor-ceil-14){      // both charts' rows fit on screen
+    const by=top<ceil?top-ceil:Math.max(0,end-floor+14);
+    if(by) scrollTo({top:Math.max(0,scrollY+by),behavior});
+    return;
+  }
+  if(y>=ceil && y+r.height<=floor-14) return;
+  scrollTo({top:Math.max(0,scrollY+y-floor*.45),behavior});
+}
+const dockHeight=()=>{ const d=$('detail'); return d.hidden||getComputedStyle(d).position!=='fixed'?0:d.offsetHeight; };
+const measureDock=()=>document.documentElement.style.setProperty('--dock',dockHeight()+'px');
+const link=(kind,id)=>`<button type="button" class="link" data-kind="${kind}" data-id="${id}">${TEXT[kind](id)}${icon('m6 3 5 5-5 5')}</button>`;
+// a piece of work has empty driving when it starts before or ends after its trips
+const hasEmpty=p=>{ const trips=p[6].map(i=>DATA.levels[state.level].trips[i]); return p[0]<Math.min(...trips.map(t=>t[0])) || p[1]>Math.max(...trips.map(t=>t[1])); };
+const load=p=>{
+  const trips=p[6].map(i=>DATA.levels[state.level].trips[i]);
+  return TEXT.trips(trips.length)+(hasEmpty(p)?(LANG==='zh'?'，':', ')+TEXT.empties:'');
+};
+const flag=text=>`<p class="flag">${WARN}<span>${text}</span></p>`;
+let shown=null;
+function detail(){
+  const box=$('detail'), m=current(), trips=DATA.levels[state.level].trips;
+  box.hidden=!pinned;
+  box.scrollTop=0;
+  document.body.classList.toggle('docked',pinned);
+  if(!pinned){ box.innerHTML=''; shown=null; measureDock(); return; }
+  const key=JSON.stringify([state,focus]);
+  if(key===shown) return;
+  shown=key;
+  let title, info='', plates=null;
+  if(focus.kind==='bus'){
+    title=TEXT.bus(focus.id);
+    plates=m.blocks[focus.id-1].map(i=>{ const [s,e,a,b,r]=trips[i]; return [s,e,r,a,b,driverOfTrip[i]?link('driver',driverOfTrip[i]):'','']; });
+    info=`<p>${TEXT.trips(plates.length)}</p>`;
+  }else if(focus.kind==='driver'){
+    const c=m.checks[focus.id-1], span=TEXT.span(Math.floor(c[0]/60),c[0]%60);
+    title=TEXT.driver(focus.id);
+    info=`${isOver(c)?flag(span+TEXT.overTag):`<p>${span}</p>`}${isRest(c)?flag(TEXT.rest):''}`;
+    plates=m.duties[focus.id-1].map(p=>[p[0],p[1],p[4],p[2],p[3],link('bus',p[5]),load(p)]);
+  }else if(focus.kind==='route'){
+    const of=kind=>new Set(marks.filter(x=>x.kind===kind&&x.line===focus.id).map(x=>x.row)).size;
+    title=TEXT.route(DATA.lines[focus.id]);
+    info=`<p>${[TEXT.trips(trips.filter(t=>t[4]===focus.id).length),TEXT.count.bus(of('bus')),TEXT.count.driver(of('driver'))].join(LANG==='zh'?'，':', ')}</p>`;
+  }else{
+    title=TEXT[focus.kind];
+    info=`<p>${TEXT.count.driver(checked(focus.kind).length)}</p>`;
+  }
+  const last=focus.kind==='bus'?m.blocks.length:m.duties.length;
+  const acts=(isOne(focus)?`<button type="button" class="act" data-step="-1" aria-label="${TEXT.prev[focus.kind]}"${focus.id===1?' disabled':''}>${icon('M10 3 5 8l5 5')}<span>${TEXT.prev[focus.kind]}</span></button><button type="button" class="act" data-step="1" aria-label="${TEXT.next[focus.kind]}"${focus.id===last?' disabled':''}><span>${TEXT.next[focus.kind]}</span>${icon('m6 3 5 5-5 5')}</button>`:'')
+    +`<button type="button" class="act clear">${icon('m4 4 8 8M12 4l-8 8')}${TEXT.clear}</button>`;
+  box.setAttribute('aria-label',title);
+  box.innerHTML=`<div class="dock-head"><h3 tabindex="-1">${title}</h3>${info}<div class="acts">${acts}</div></div>${
+    plates?`<ol class="roll" tabindex="0" aria-label="${TEXT.list}">${plates.map(([s,e,r,a,b,other,what],i)=>{
+      const wait=i+1<plates.length?plates[i+1][0]-e:0;
+      return `<li><div class="blind" style="${paint(r)}"><b>${DATA.lines[r]}</b><span class="when">${hm(s)}–${hm(e)}</span><span class="stops">${a} → ${b}</span>${what?`<span class="load">${what}</span>`:''}${other}</div>${wait>0?`<div class="wait"><span>${TEXT.gap(wait)}</span></div>`:''}</li>`;
+    }).join('')}</ol>`:''}${CHECKS.includes(focus.kind)?`<div class="chips">${checked(focus.kind).map(k=>link('driver',k)).join('')}</div>`:''}`;
+  $('live').textContent=[title,...[...box.querySelectorAll('.dock-head p')].map(p=>p.textContent),TEXT.opened].join(TEXT.sep);
+  measureDock();
+  const list=box.querySelector('.roll');
+  if(list && !calm.matches) list.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:480,easing:'cubic-bezier(.16,1,.3,1)'});
+}
+function pin(f){
+  if(pinned && same(f,focus)) return clearFocus();
+  focus=f; pinned=true; applyFocus(true);
+  if(!dockHeight()) $('detail').scrollIntoView({block:'nearest'});      // very short window: the details are part of the page
+  else if(!isOne(f) && opener && opener.isConnected) opener.scrollIntoView({block:'nearest'});
+}
+function clearFocus(){
+  const inside=$('detail').contains(document.activeElement);
+  focus=null; pinned=false; applyFocus();
+  // return focus to the opener without selecting it again
+  if(!inside || !opener) return;
+  if(!opener.isConnected && opener.mark){       // the chart was redrawn: find the same bar or row
+    const o=opener.mark;
+    opener=((o.start===undefined?names:marks).find(m=>m.kind===o.kind&&m.row===o.row&&m.start===o.start)||marks.find(m=>m.kind===o.kind)).el;
+  }
+  if(!opener.isConnected) return;
+  returning=true; opener.focus({preventScroll:true}); returning=false;
+  opener.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function preview(f){ if(!pinned && !same(f,focus)){ focus=f; applyFocus(); } }
+
+function charts(){
+  const level=DATA.levels[state.level], m=current();
+  marks=[]; names=[]; focus=null; pinned=false;
+  const large=zoom==='large' && !$('zoom').hidden;
+  $('charts').classList.toggle('large',large);
+  $('charts').classList.toggle('fit',!large);
+  gantt('vehicles', m.blocks.map((blk,k)=>blk.map(i=>{
+    const [start,end,from,to,line]=level.trips[i];
+    return {start,end,line,bus:k+1,driver:driverOfTrip[i],
+      tip:`${tipHead(TEXT.bus(k+1),line,driverOfTrip[i]?TEXT.driver(driverOfTrip[i]):"")}\n${hm(start)} ${from} → ${hm(end)} ${to}`};
+  })));
+  gantt('drivers', m.duties.map((duty,k)=>duty.map(p=>{ const [start,end,from,to,line,veh]=p; return (
+    {start,end,line,bus:veh,driver:k+1,
+     tip:`${tipHead(TEXT.driver(k+1),line,TEXT.bus(veh))}\n${hm(start)} ${from} → ${hm(end)} ${to}\n${load(p)}`}
+  ); })), i=>[isOver(m.checks[i])&&TEXT.over,isRest(m.checks[i])&&TEXT.rest].filter(Boolean).join(TEXT.sep));
+}
+function redraw(){ const keep=[focus,pinned]; charts(); [focus,pinned]=keep; applyFocus(true); }
+function render(){
+  const level=DATA.levels[state.level], m=current(), s=m.summary;
+  hideTip();
+  for(const b of document.getElementsByName('level')) b.checked = state.level===b.value;
+  ruleTable();
+  $('legend').innerHTML=routesOf(state.level).map(i=>`<button type="button" class="plate" data-id="${i}" style="${paint(i)}" aria-pressed="false" aria-label="${TEXT.route(DATA.lines[i])}"><b>${DATA.lines[i]}</b></button>`).join('');
+  $('n-vehicles').textContent=TEXT.count.bus(s.vehicle.vehicles);
+  $('n-drivers').textContent=TEXT.count.driver(s.driver.duties);
+
+  driverOfTrip={};
+  m.duties.forEach((duty,k)=>duty.forEach(p=>p[6].forEach(t=>{driverOfTrip[t]=k+1;})));
+  const times=[...level.trips,...m.duties.flat()];
+  time=[Math.floor(Math.min(...times.map(t=>t[0]))/60)*60, Math.ceil(Math.max(...times.map(t=>t[1]))/60)*60];
+  $('zoom').hidden=rowHeight('vehicles',m.blocks.length)>=24 && rowHeight('drivers',m.duties.length)>=24;     // rows are already full size
+  charts();
+  applyFocus();
+  writeHash();
+  $('live').textContent=TEXT.live(s.vehicle.vehicles,s.driver.duties,num(s.vehicle.km));
+}
+
+// Excel export: an .xlsx is a zip of XML files, stored uncompressed
+const CRC=Uint32Array.from({length:256},(_,n)=>{ for(let k=0;k<8;k++) n=n&1?0xEDB88320^(n>>>1):n>>>1; return n; });
+const crc32=b=>{ let c=-1; for(const x of b) c=CRC[(c^x)&255]^(c>>>8); return (c^-1)>>>0; };
+function zip(files){
+  const le=(...f)=>f.flatMap(([v,n])=>Array.from({length:n},(_,i)=>v>>>(8*i)&255)), enc=new TextEncoder(), parts=[], dir=[];
+  let at=0, size=0;
+  for(const [name,text] of files){
+    const n=enc.encode(name), data=enc.encode(text), meta=le([20,2],[0x800,2],[0,2],[0,2],[0x21,2],[crc32(data),4],[data.length,4],[data.length,4],[n.length,2],[0,2]);
+    parts.push(Uint8Array.from([0x50,0x4b,3,4,...meta]),n,data);
+    const d=[Uint8Array.from([0x50,0x4b,1,2,20,0,...meta,...le([0,2],[0,2],[0,2],[0,4],[at,4])]),n];
+    dir.push(...d); size+=46+n.length; at+=30+n.length+data.length;
+  }
+  return new Blob([...parts,...dir,Uint8Array.from([0x50,0x4b,5,6,...le([0,2],[0,2],[files.length,2],[files.length,2],[size,4],[at,4],[0,2])])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const clock=t=>({v:t/1440,s:2}), whole=n=>({v:Math.round(n),s:3});     // cell styles: 1 heading, 2 time, 3 thousands
+// sheets: the four rules, then trips, pieces of work and hours for the selected rule
+function workbook(){
+  const m=current(), trips=DATA.levels[state.level].trips, yes=x=>x?TEXT.yes:'', line=i=>{ const l=DATA.lines[i]; return isNaN(l)?l:+l; };
+  const rows=[
+    RULES.map(([v,d])=>{ const s=mode(state.level,v,d).summary; return [+state.level,TEXT.short[v],TEXT.short[d],s.vehicle.vehicles,s.driver.duties,whole(s.vehicle.km),s.driver.over_span,s.driver.over4h,yes(v===state.vehicle&&d===state.driver)]; }),
+    m.blocks.flatMap((b,k)=>b.map((i,n)=>{ const [s,e,a,z,r]=trips[i]; return [k+1,n+1,line(r),clock(s),clock(e),a,z,driverOfTrip[i]||'']; })),
+    m.duties.flatMap((d,k)=>d.map((p,n)=>[k+1,n+1,line(p[4]),clock(p[0]),clock(p[1]),p[2],p[3],p[5],p[6].length,yes(hasEmpty(p))])),
+    m.duties.map((d,k)=>{ const s=Math.min(...d.map(p=>p[0])), c=m.checks[k]; return [k+1,clock(s),clock(Math.max(...d.map(p=>p[1]))),clock(c[0]),yes(isOver(c)),yes(isRest(c))]; })];
+  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'), col=i=>String.fromCharCode(65+i), head='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const cell=(x,ref,s)=>{ const o=typeof x==='object'?x:{v:x,s}; return o.v===''?'':typeof o.v==='number'?`<c r="${ref}" s="${o.s||0}"><v>${o.v}</v></c>`:`<c r="${ref}" s="${o.s||0}" t="inlineStr"><is><t>${esc(o.v)}</t></is></c>`; };
+  const main='http://schemas.openxmlformats.org/spreadsheetml/2006/main', rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships', pkg='http://schemas.openxmlformats.org/package/2006/', app='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const sheet=(data,k)=>{
+    const cols=TEXT.sheetCols[k], all=[cols,...data], end=col(cols.length-1)+all.length;
+    return `${head}<worksheet xmlns="${main}"><sheetViews><sheetView workbookViewId="0"${k?'':' tabSelected="1"'}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${
+      cols.map((c,i)=>`<col min="${i+1}" max="${i+1}" width="${Math.min(30,Math.max(10,[...c].reduce((w,x)=>w+(x>'⺀'?2.1:1.1),4)))}" customWidth="1"/>`).join('')}</cols><sheetData>${
+      all.map((row,y)=>`<row r="${y+1}">${row.map((x,i)=>cell(x,col(i)+(y+1),y?0:1)).join('')}</row>`).join('')}</sheetData><autoFilter ref="A1:${end}"/></worksheet>`; };
+  const n=TEXT.sheets.map((_,i)=>i+1);
+  return zip([
+    ['[Content_Types].xml',`${head}<Types xmlns="${pkg}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${app}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${app}styles+xml"/>${n.map(i=>`<Override PartName="/xl/worksheets/sheet${i}.xml" ContentType="${app}worksheet+xml"/>`).join('')}</Types>`],
+    ['_rels/.rels',`${head}<Relationships xmlns="${pkg}relationships"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml',`${head}<workbook xmlns="${main}" xmlns:r="${rel}"><sheets>${n.map(i=>`<sheet name="${TEXT.sheets[i-1]}" sheetId="${i}" r:id="rId${i}"/>`).join('')}</sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels',`${head}<Relationships xmlns="${pkg}relationships">${n.map(i=>`<Relationship Id="rId${i}" Type="${rel}/worksheet" Target="worksheets/sheet${i}.xml"/>`).join('')}<Relationship Id="rId9" Type="${rel}/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml',`${head}<styleSheet xmlns="${main}"><numFmts count="1"><numFmt numFmtId="164" formatCode="[hh]:mm"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ...rows.map((d,k)=>[`xl/worksheets/sheet${k+1}.xml`,sheet(d,k)])]);
+}
+function exportExcel(){
+  const a=document.createElement('a'), url=URL.createObjectURL(workbook());
+  a.href=url; a.download=`bus_schedule_${state.level}_${state.vehicle}_${state.driver}.xlsx`;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+  $('live').textContent=TEXT.exported(a.download);
+}
+
+const tipHead=(who,line,other)=>[who,TEXT.route(DATA.lines[line]),other].filter(Boolean).join(LANG==='zh'?'｜':' | ');
+function showTip(text,x,y){
+  const tip=$('tip');
+  tip.textContent=text; tip.hidden=false;
+  const floor=!dockHeight()?innerHeight:$('detail').getBoundingClientRect().top;
+  const top = y+16+tip.offsetHeight>floor ? y-tip.offsetHeight-12 : y+16;
+  tip.style.transform=`translate(${Math.max(8,Math.min(x+12,innerWidth-tip.offsetWidth-8))}px,${top}px)`;
+}
+// keep the tooltip on the focused bar while the chart scrolls
+function tipAtFocus(){
+  const el=document.activeElement;
+  if(!el.mark || !el.mark.tip || !el.matches(':focus-visible')) return hideTip();
+  const r=el.getBoundingClientRect(), a=el.closest('.gantt').getBoundingClientRect();
+  if(r.bottom<=a.top+24 || r.top>=a.bottom) return hideTip();
+  showTip(el.mark.tip,r.left,r.bottom-8);
+}
+function tabStop(el){
+  el.closest('.gantt').querySelectorAll('.bar[tabindex="0"]').forEach(b=>{b.tabIndex=-1;});
+  el.tabIndex=0;
+}
+function hideTip(){ $('tip').hidden=true; }
+const focusOf = m => ({kind:m.kind, id:m.row});
+
+// rows can be only a few pixels high, so match the pointer by row and time
+function hit(e){
+  const direct=e.target.closest('.bar,.name');
+  if(e.detail===0 && e.type==='click') return direct && {mark:direct.mark};
+  const rows=e.target.closest('.rows'), box=e.target.closest('.gantt');
+  if(!rows) return null;
+  const kind=KINDS[box.id], own=names.filter(n=>n.kind===kind), first=own[0].el.getBoundingClientRect();
+  const row=Math.min(own.length,Math.max(1,Math.floor((e.clientY-first.top)/first.height)+1));
+  const track=own[0].el.nextSibling.getBoundingClientRect(), px=(time[1]-time[0])/track.width;
+  const label=e.clientX<box.getBoundingClientRect().left+own[0].el.offsetWidth;
+  const at=label?null:time[0]+(e.clientX-track.left)*px;
+  // selected bars are taller than their row
+  if(pinned && isOne(focus) && direct && direct.matches('.bar.on')) return {mark:direct.mark, at};
+  const near=at===null?[]:marks.filter(m=>m.kind===kind && m.row===row && at>=m.start-3*px && at<=m.end+3*px);
+  const bar=near.find(m=>at>=m.start && at<m.end)||near[0];
+  return {mark:bar||own[row-1], at};
+}
+// time marker in both charts
+function crosshair(at){
+  const off = at===null||at===undefined||at<time[0]||at>time[1];
+  for(const id in KINDS){
+    const box=$(id), line=box.querySelector('.cross'), tag=box.querySelector('.at');
+    line.hidden=tag.hidden=off;
+    if(off) continue;
+    const track=box.querySelector('.track'), part=(at-time[0])/(time[1]-time[0]);
+    line.style.left=track.offsetLeft+track.offsetWidth*part+'px';
+    tag.style.left=part*100+'%'; tag.textContent=hm(at);
+  }
+}
+
+const area=$('charts');
+area.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch') return;
+  const h=hit(e);
+  crosshair(h?h.at:null);
+  if(!h){ hideTip(); if(!pinned && focus) clearFocus(); return; }
+  preview(focusOf(h.mark));
+  showTip(h.mark.tip||TEXT[h.mark.kind](h.mark.row),e.clientX,e.clientY);
+});
+area.addEventListener('pointerleave',()=>{ hideTip(); crosshair(null); if(!pinned && focus) clearFocus(); });
+area.addEventListener('click',e=>{ const h=hit(e); if(!h) return; opener=h.mark.el; if(h.mark.tip) tabStop(h.mark.el); pin(focusOf(h.mark)); });
+area.addEventListener('focusin',e=>{
+  const el=e.target.closest('.bar,.name');
+  if(returning || !el || !el.matches(':focus-visible')) return;
+  preview(focusOf(el.mark));
+  tipAtFocus();
+});
+area.addEventListener('focusout',()=>{ hideTip(); if(!pinned && focus) clearFocus(); });
+area.addEventListener('keydown',e=>{
+  const el=e.target.closest('.bar'), step={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[e.key];
+  if(!el || !step || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const row=n=>marks.filter(m=>m.kind===el.mark.kind && m.row===n);
+  let next;
+  if(step[1]){ const all=row(el.mark.row); next=all[all.indexOf(el.mark)+step[1]]; }
+  else next=row(el.mark.row+step[0]).reduce((a,b)=>!a||Math.abs(b.start-el.mark.start)<Math.abs(a.start-el.mark.start)?b:a,null);
+  if(!next) return;
+  tabStop(next.el);
+  next.el.scrollIntoView({block:'nearest',inline:'nearest'});
+  next.el.focus({preventScroll:true});
+});
+$('legend').addEventListener('click',e=>{ const b=e.target.closest('.plate'); if(b){ opener=b; pin({kind:'route',id:+b.dataset.id}); } });
+$('compare').addEventListener('click',e=>{
+  const tr=e.target.closest('tbody tr'), count=e.target.closest('.count:not(:disabled)');
+  if(!tr) return;
+  if(!tr.classList.contains('now')) change({vehicle:tr.dataset.v,driver:tr.dataset.d});
+  if(count){ opener=count; pin({kind:count.dataset.check}); }
+});
+$('detail').addEventListener('click',e=>{
+  if(e.target.closest('.clear')) return clearFocus();
+  const step=e.target.closest('[data-step]'), b=e.target.closest('.link');
+  if(step){
+    jump=true; pin({kind:focus.kind,id:focus.id+ +step.dataset.step}); jump=false;
+    const again=$('detail').querySelector(`[data-step="${step.dataset.step}"]`);
+    (again.disabled?$('detail').querySelector('h3'):again).focus();
+  }
+  if(b){ pin({kind:b.dataset.kind,id:+b.dataset.id}); $('detail').querySelector('h3').focus(); }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ hideTip(); clearFocus(); } });
+// keep both charts at the same time of day
+for(const [a,b] of [['vehicles','drivers'],['drivers','vehicles']])
+  $(a).addEventListener('scroll',()=>{ tipAtFocus(); if($(b).scrollLeft!==$(a).scrollLeft) $(b).scrollLeft=$(a).scrollLeft; },{passive:true});
+window.addEventListener('hashchange',()=>{ readHash(); change({}); });
+
+document.documentElement.lang=TEXT.lang;
+document.title=TEXT.title;
+document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=TEXT[el.dataset.t];});
+$('lang-link').innerHTML=icon('M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M1.5 8h13M8 1.5c-4 4-4 9 0 13M8 1.5c4 4 4 9 0 13')+TEXT.other;
+$('lang-link').lang=LANG==='zh'?'en':'zh-Hant';
+$('vehicles').setAttribute('aria-label',`${TEXT.vehiclesTitle}. ${TEXT.keys}`);
+$('drivers').setAttribute('aria-label',`${TEXT.driversTitle}. ${TEXT.keys}`);
+buildControls();
+$('export').innerHTML=icon('M8 2v8M4.5 7 8 10.5 11.5 7M2.5 13.5h11')+TEXT.exportLabel;
+$('export').onclick=exportExcel;
+// the label names the theme a click switches to
+const isDark=()=>document.documentElement.dataset.theme==='dark';
+function themeButton(){
+  const dark=isDark(), to=dark?TEXT.toLight:TEXT.toDark;
+  $('theme').innerHTML=icon(dark?'M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6M8 1v1.2M8 13.8V15M1 8h1.2M13.8 8H15M3 3l.9.9M12.1 12.1l.9.9M13 3l-.9.9M3.9 12.1 3 13':'M13.5 9.6A6 6 0 0 1 6.4 2.5 6 6 0 1 0 13.5 9.6')+`<span>${to}</span>`;
+  $('theme').setAttribute('aria-label',TEXT.toTheme(to));
+}
+$('theme').onclick=()=>{
+  setTheme(!isDark());
+  try{ localStorage.setItem('bus-demo-theme',isDark()?'dark':'light'); }catch{}
+  themeButton();
+};
+themeButton();
+new ResizeObserver(measureDock).observe($('detail'));
+addEventListener('resize',measureDock);
+readHash();
+render();
+</script>
+</body>
+</html>

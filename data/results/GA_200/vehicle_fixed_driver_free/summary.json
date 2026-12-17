@@ -1,0 +1,44 @@
+{
+ "level": "200",
+ "vehicle": {
+  "vehicles": 31,
+  "km": 6048,
+  "covered": 224,
+  "trips": 224,
+  "duplicated": 0,
+  "late": 0,
+  "stations": [
+   "Ef",
+   "4-CP1",
+   "4-CP2"
+  ],
+  "total_cost": 312016.0,
+  "mixed_route_vehicles": 0,
+  "per_route": {
+   "4": {
+    "trips": 224,
+    "vehicles": 31,
+    "stations": [
+     "Ef",
+     "4-CP1",
+     "4-CP2"
+    ],
+    "total_cost": 312016.0
+   }
+  }
+ },
+ "driver": {
+  "duties": 56,
+  "span_total": 24111,
+  "span_max": 680,
+  "drive_total": 15872,
+  "over_span": 4,
+  "over4h": 6,
+  "move_late": 0,
+  "covered": 189,
+  "duplicated": 0,
+  "pieces": 189,
+  "cost": 70679,
+  "mixed_route_duties": 0
+ }
+}

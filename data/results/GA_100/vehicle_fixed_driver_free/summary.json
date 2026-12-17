@@ -1,0 +1,44 @@
+{
+ "level": "100",
+ "vehicle": {
+  "vehicles": 12,
+  "km": 1350,
+  "covered": 106,
+  "trips": 106,
+  "duplicated": 0,
+  "late": 0,
+  "stations": [
+   "Ed",
+   "59-CP1",
+   "59-CP2"
+  ],
+  "total_cost": 120552.0,
+  "mixed_route_vehicles": 0,
+  "per_route": {
+   "59": {
+    "trips": 106,
+    "vehicles": 12,
+    "stations": [
+     "Ed",
+     "59-CP1",
+     "59-CP2"
+    ],
+    "total_cost": 120552.0
+   }
+  }
+ },
+ "driver": {
+  "duties": 16,
+  "span_total": 6005,
+  "span_max": 719,
+  "drive_total": 3710,
+  "over_span": 2,
+  "over4h": 5,
+  "move_late": 0,
+  "covered": 106,
+  "duplicated": 0,
+  "pieces": 106,
+  "cost": 20313,
+  "mixed_route_duties": 0
+ }
+}
